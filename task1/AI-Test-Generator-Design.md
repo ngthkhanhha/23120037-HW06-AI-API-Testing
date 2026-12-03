@@ -1,0 +1,94 @@
+﻿# Thiết kế AI Test Generator — bản nháp để tôi rà soát
+
+> Đây là bản nháp thiết kế/pseudocode được AI hỗ trợ. Tôi cần tự kiểm tra logic, chỉnh theo ý mình và tự vẽ sơ đồ kiến trúc; tài liệu này chưa tuyên bố đã cài đặt thành Agent Skill hay đã tạo video demo.
+
+## Mục tiêu
+
+Đầu vào là API specification và một feature/API được chọn. Bộ sinh tạo test case có thể truy vết về đặc tả, phủ phân vùng đầu vào, state transition, bảo mật và schema. Bộ sinh không tự bịa expected result cho phần đặc tả còn mơ hồ; các trường hợp đó được gắn `INCOMPLETE` để người kiểm thử quyết định.
+
+## Dữ liệu trung gian
+
+- `Contract`: method, path, auth, headers, path/query parameters, request schema, response schemas/status codes, source references.
+- `CoverageItem`: nhóm cần phủ, partition/state/security rule/schema assertion, giá trị thử, oracle source.
+- `TestCase`: id, mục tiêu, phân loại, tiền điều kiện, request, expected result, source reference, nhãn audit và lý do.
+- `CoverageLedger`: các parameter partitions, state transitions, SEC rules và schema assertions đã có test tương ứng.
+
+## Pseudocode
+
+~~~text
+function GENERATE_API_TESTS(specification, selected_api, minimum_cases = 35):
+    contract = PARSE_ENDPOINT(specification, selected_api)
+    if contract is missing required endpoint details:
+        return NEEDS_HUMAN_CLARIFICATION(contract.missing_fields)
+
+    coverage_items = []
+    coverage_items += PARTITION_EACH_PARAMETER(contract.path_parameters)
+    coverage_items += PARTITION_EACH_PARAMETER(contract.query_parameters)
+    coverage_items += PARTITION_EACH_FIELD(contract.request_schema)
+    coverage_items += STATE_TRANSITIONS(contract.feature_state_machine)
+    coverage_items += SECURITY_CASES(contract.auth, SEC_01_to_SEC_07)
+    coverage_items += RESPONSE_SCHEMA_ASSERTIONS(contract.response_schemas)
+
+    ledger = EMPTY_COVERAGE_LEDGER(coverage_items)
+    candidates = []
+
+    for item in coverage_items:
+        prompt = BUILD_FOCUSED_PROMPT(
+            endpoint=contract,
+            one_coverage_item=item,
+            require_source_citation=true,
+            forbid_invented_oracles=true
+        )
+        proposed = ASK_AI_FOR_CASES(prompt)
+
+        for case in proposed:
+            case.source = TRACE_TO_SPEC_OR_REQUIREMENT(case, specification)
+            case = NORMALIZE_REQUEST_AND_EXPECTATION(case)
+
+            if not REQUEST_MATCHES_ENDPOINT(case, contract):
+                case.audit_label = INVALID
+                case.audit_reason = "Method/path/field không khớp contract"
+            else if EXPECTATION_HAS_NO_SUPPORTED_ORACLE(case, contract):
+                case.audit_label = INCOMPLETE
+                case.audit_reason = "Thiếu căn cứ expected result trong đặc tả"
+            else if DUPLICATES_EXISTING_INTENT(case, candidates):
+                continue
+            else:
+                case.audit_label = VALID_PENDING_HUMAN_REVIEW
+                candidates.append(case)
+                ledger.mark_covered(item, case.id)
+
+    while COUNT_UNIQUE(candidates) < minimum_cases
+          or ledger.has_required_gaps():
+        gaps = ledger.uncovered_items()
+        prompt = BUILD_GAP_FILL_PROMPT(contract, gaps, existing_case_titles(candidates))
+        new_cases = ASK_AI_FOR_CASES(prompt)
+        candidates = VALIDATE_TRACE_AND_DEDUP(new_cases, candidates, contract)
+        ledger = UPDATE_COVERAGE_LEDGER(candidates, coverage_items)
+        if NO_PROGRESS_FOR_TWO_ROUNDS(candidates, ledger):
+            return NEEDS_HUMAN_CLARIFICATION(candidates, ledger.uncovered_items())
+
+    human_review = PRESENT_CASES_FOR_STUDENT_AUDIT(candidates)
+    corrected = APPLY_STUDENT_CORRECTIONS(human_review)
+    final_cases = RECHECK_SCHEMA_AND_COVERAGE(corrected, contract, ledger)
+
+    return EXPORT(
+        markdown=final_cases,
+        spreadsheet=final_cases + ledger,
+        postman_template=convert_executable_cases(final_cases),
+        audit_log=prompts_outputs_and_student_edits
+    )
+~~~
+
+## Quyết định thiết kế tôi cần thể hiện trong sơ đồ tự vẽ
+
+Tôi sẽ tự vẽ các khối theo luồng: **API Specification + API được chọn → Trích xuất contract → Lập coverage ledger (partition/state/security/schema) → AI sinh từng nhóm test → Kiểm tra traceability, oracle, schema và trùng lặp → Bù coverage còn thiếu → Người học audit/sửa → Xuất Markdown, Excel, Postman và audit log**. Vẽ một vòng lặp từ kiểm tra coverage quay lại bước sinh test khi còn thiếu; nhánh `INCOMPLETE` đi tới người học để làm rõ. Ghi rõ AI tạo đề xuất còn người học chịu trách nhiệm phê duyệt.
+
+Sơ đồ phải do tôi tự thao tác trong công cụ vẽ và export thành PNG. Tôi chưa tạo sơ đồ hay video demo bằng AI.
+
+## Những gì cần tôi tự xác minh
+
+1. Từng `CoverageItem` phải gắn với yêu cầu/spec phù hợp của API đã chọn.
+2. `INVALID` bị loại hoặc sửa; `INCOMPLETE` cần giải thích rõ oracle còn thiếu.
+3. Bộ test cuối cùng có ít nhất 35 ca/API trước khi tính 5 ca mở rộng do tôi tự thêm.
+4. Pseudocode nói về thiết kế dự kiến; nếu tôi chưa triển khai generator, không mô tả nó như một công cụ đã chạy.

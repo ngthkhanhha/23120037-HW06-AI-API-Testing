@@ -61,7 +61,7 @@ Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Pool A và Pool B
 
 Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header MSSV, ba ảnh Pool C và hai ảnh CI/CD.
 
-Các deliverables còn cần hoàn thiện gồm: AI test-generator diagram tự vẽ và pseudocode, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, git commit log riêng, bảng tự đánh giá và file ZIP đúng định dạng. Postman collection, Newman HTML report và hai run CI/CD đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
+Các deliverables còn cần hoàn thiện gồm: sơ đồ AI Test Generator do tôi tự vẽ, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, bảng tự đánh giá và file ZIP đúng định dạng. Pseudocode thiết kế đã có bản nháp để tôi rà soát. Postman collection, Newman HTML report, CI report và hai run CI/CD đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
 
 ## 7. Tệp và bằng chứng
 
@@ -72,6 +72,7 @@ Các deliverables còn cần hoàn thiện gồm: AI test-generator diagram tự
 - [Thư mục evidence](../evidence/)
 - [AI Audit Report](AI-Audit-Report.md)
 - [AI Critique](AI-Critique.md)
+- [AI Test Generator design/pseudocode draft](AI-Test-Generator-Design.md)
 
 
 ## Tính năng Postman/Newman tôi đã sử dụng

@@ -1,5 +1,6 @@
-﻿b8024ba (ci-demo-pass) Add passing vulnerable SUT baseline for CI demo
-247ca40 (HEAD -> main, origin/main, origin/HEAD) Document GitHub Actions CI setup
+﻿cae2b85 (HEAD -> main, origin/main, origin/HEAD) Record CI pass and fail runs with evidence
+b8024ba (ci-demo-pass) Add passing vulnerable SUT baseline for CI demo
+247ca40 Document GitHub Actions CI setup
 2a2eb38 Add secure GitHub Actions Newman workflow
 c2b79cd Add Newman sample collection and report
 3f524bd Add audited API cases and sample evidence

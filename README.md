@@ -29,6 +29,7 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 - [Báo cáo API Testing](task1/Bao-cao-API-Testing.md)
 - [AI Audit Report](task1/AI-Audit-Report.md)
 - [AI Critique](task1/AI-Critique.md)
+- [AI Test Generator design/pseudocode draft](task1/AI-Test-Generator-Design.md)
 - [Pool A test cases](task1/API-A-products-search.md)
 - [Pool B test cases](task1/API-B-cart.md)
 - [Pool C test cases](task1/API-C-admin-order-status.md)
