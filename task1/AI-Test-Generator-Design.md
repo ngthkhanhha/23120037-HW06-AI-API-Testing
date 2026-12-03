@@ -1,6 +1,6 @@
-﻿# Thiết kế AI Test Generator — bản nháp để tôi rà soát
+﻿# Thiết kế AI Test Generator — thiết kế và pseudocode
 
-> Đây là bản nháp thiết kế/pseudocode được AI hỗ trợ. Tôi cần tự kiểm tra logic, chỉnh theo ý mình và tự vẽ sơ đồ kiến trúc; tài liệu này chưa tuyên bố đã cài đặt thành Agent Skill hay đã tạo video demo.
+> Pseudocode có AI hỗ trợ và cần tôi rà soát lần cuối. Sơ đồ kiến trúc là do tôi tự vẽ và được lưu tại [AI-Test-Generator-Design.png](AI-Test-Generator-Design.png). Đây là thiết kế dự kiến; tôi chưa tuyên bố đã cài đặt thành Agent Skill hay đã tạo video demo.
 
 ## Mục tiêu
 
@@ -8,7 +8,7 @@
 
 ## Dữ liệu trung gian
 
-- `Contract`: method, path, auth, headers, path/query parameters, request schema, response schemas/status codes, source references.
+- `Contract`: method, path, auth, headers (including API-specific header parameters), path/query parameters, request schema, response schemas/status codes, source references.
 - `CoverageItem`: nhóm cần phủ, partition/state/security rule/schema assertion, giá trị thử, oracle source.
 - `TestCase`: id, mục tiêu, phân loại, tiền điều kiện, request, expected result, source reference, nhãn audit và lý do.
 - `CoverageLedger`: các parameter partitions, state transitions, SEC rules và schema assertions đã có test tương ứng.
@@ -22,8 +22,11 @@ function GENERATE_API_TESTS(specification, selected_api, minimum_cases = 35):
         return NEEDS_HUMAN_CLARIFICATION(contract.missing_fields)
 
     coverage_items = []
-    coverage_items += PARTITION_EACH_PARAMETER(contract.path_parameters)
-    coverage_items += PARTITION_EACH_PARAMETER(contract.query_parameters)
+    coverage_items += PARTITION_EACH_PARAMETER(
+        contract.path_parameters
+        + contract.query_parameters
+        + contract.header_parameters
+    )
     coverage_items += PARTITION_EACH_FIELD(contract.request_schema)
     coverage_items += STATE_TRANSITIONS(contract.feature_state_machine)
     coverage_items += SECURITY_CASES(contract.auth, SEC_01_to_SEC_07)
@@ -52,6 +55,9 @@ function GENERATE_API_TESTS(specification, selected_api, minimum_cases = 35):
                 case.audit_label = INCOMPLETE
                 case.audit_reason = "Thiếu căn cứ expected result trong đặc tả"
             else if DUPLICATES_EXISTING_INTENT(case, candidates):
+                existing_case = FIND_EXISTING_CASE_WITH_SAME_INTENT(case, candidates)
+                if CASE_COVERS_ITEM(existing_case, item):
+                    ledger.mark_covered(item, existing_case.id)
                 continue
             else:
                 case.audit_label = VALID_PENDING_HUMAN_REVIEW
@@ -80,11 +86,11 @@ function GENERATE_API_TESTS(specification, selected_api, minimum_cases = 35):
     )
 ~~~
 
-## Quyết định thiết kế tôi cần thể hiện trong sơ đồ tự vẽ
+## Quyết định thiết kế thể hiện trong sơ đồ tôi tự vẽ
 
-Tôi sẽ tự vẽ các khối theo luồng: **API Specification + API được chọn → Trích xuất contract → Lập coverage ledger (partition/state/security/schema) → AI sinh từng nhóm test → Kiểm tra traceability, oracle, schema và trùng lặp → Bù coverage còn thiếu → Người học audit/sửa → Xuất Markdown, Excel, Postman và audit log**. Vẽ một vòng lặp từ kiểm tra coverage quay lại bước sinh test khi còn thiếu; nhánh `INCOMPLETE` đi tới người học để làm rõ. Ghi rõ AI tạo đề xuất còn người học chịu trách nhiệm phê duyệt.
+Tôi tự vẽ các khối theo luồng: **API Specification + API được chọn → Trích xuất contract → Lập coverage ledger (partition/state/security/schema) → AI sinh từng nhóm test → Kiểm tra traceability, oracle, schema và trùng lặp → Bù coverage còn thiếu → Người học audit/sửa → Xuất Markdown, Excel, Postman và audit log**. Sơ đồ có vòng lặp khi còn coverage chưa xử lý hoặc còn thiếu; nhánh `INCOMPLETE` đi tới người học để làm rõ. Nhánh ca trùng kiểm tra xem ca hiện có đã bao phủ `CoverageItem` chưa trước khi đánh dấu ledger.
 
-Sơ đồ phải do tôi tự thao tác trong công cụ vẽ và export thành PNG. Tôi chưa tạo sơ đồ hay video demo bằng AI.
+Sơ đồ được tôi tự thao tác trong công cụ vẽ và export thành PNG. Tôi chưa tạo video demo.
 
 ## Những gì cần tôi tự xác minh
 
