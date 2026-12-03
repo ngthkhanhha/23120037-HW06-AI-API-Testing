@@ -1,14 +1,15 @@
-25f5b10 2026-12-03 Add reusable API test generator Agent Skill
-d6d71b3 2026-12-03 Match self-assessment table to homework rubric
-0cd28df 2026-12-03 Add self-drawn AI test generator diagram
-bba119a 2026-12-03 Refresh final submission checklist and test counts
-4b8d64f 2026-12-03 Link Pool A and B findings to GitHub issues
-8c1371a 2026-12-03 Document Pool A and related Pool B findings
-1be1a45 2026-12-03 Draft AI test generator design and pseudocode
-cae2b85 2026-12-03 Record CI pass and fail runs with evidence
-b8024ba 2026-12-03 Add passing vulnerable SUT baseline for CI demo
-247ca40 2026-12-03 Document GitHub Actions CI setup
-2a2eb38 2026-12-03 Add secure GitHub Actions Newman workflow
-c2b79cd 2026-12-03 Add Newman sample collection and report
-3f524bd 2026-12-03 Add audited API cases and sample evidence
-6635624 2026-12-03 Initial commit
+﻿d2218ca Polish HW06 reports and submission files
+571cec4 Refresh text-based commit log
+25f5b10 Add reusable API test generator Agent Skill
+d6d71b3 Match self-assessment table to homework rubric
+0cd28df Add self-drawn AI test generator diagram
+bba119a Refresh final submission checklist and test counts
+4b8d64f Link Pool A and B findings to GitHub issues
+8c1371a Document Pool A and related Pool B findings
+1be1a45 Draft AI test generator design and pseudocode
+cae2b85 Record CI pass and fail runs with evidence
+247ca40 Document GitHub Actions CI setup
+2a2eb38 Add secure GitHub Actions Newman workflow
+c2b79cd Add Newman sample collection and report
+3f524bd Add audited API cases and sample evidence
+6635624 Initial commit
