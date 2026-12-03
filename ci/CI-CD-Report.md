@@ -16,16 +16,17 @@ Tôi tích hợp Newman vào GitHub Actions để tự chạy collection mẫu k
 
 ## Hai lần chạy được yêu cầu
 
-Trước khi chạy, tôi cần tạo bốn repository secrets nêu trên trong Settings → Secrets and variables → Actions. Sau đó tôi sẽ ghi URL, commit, kết quả và ảnh trang GitHub Actions từ các commit mẫu:
+Tôi đã thêm bốn repository secrets nêu trên trong Settings → Secrets and variables → Actions. Tôi sẽ ghi URL, commit, kết quả và ảnh trang GitHub Actions sau khi các commit mẫu chạy xong:
 
 | Mẫu | Mục đích | Commit / run |
 |---|---|---|
-| Xanh | Tám assertion đều đạt trên SUT đã pin; ca C-22 xác nhận hành vi hiện tại để ghi nhận lỗi bảo mật đã biết. Đây là baseline tái hiện, không phải khẳng định endpoint đã an toàn. | Chờ Actions chạy |
-| Đỏ | Dùng cùng SUT và bộ request; assertion C-22 kỳ vọng `401/403`, nên đúng một ca thất bại khi SUT trả `200`. | Chờ Actions chạy |
+| Xanh | Tám assertion đều đạt trên SUT đã pin; ca C-22 xác nhận hành vi hiện tại để ghi nhận lỗi bảo mật đã biết. Đây là baseline tái hiện, không phải khẳng định endpoint đã an toàn. | Sẽ ghi sau khi Actions hoàn tất |
+| Đỏ | Dùng cùng SUT và bộ request; assertion C-22 kỳ vọng `401/403`, nên đúng một ca thất bại khi SUT trả `200`. | Sẽ ghi sau khi Actions hoàn tất |
 
 Ảnh evidence sẽ được thêm sau khi mở từng run thực tế. Tôi không tạo ảnh giả hoặc ghi kết quả trước khi Actions hoàn tất.
 
 ## Lưu ý
 
 Tài khoản dùng trong pipeline là tài khoản demo được seed trong SUT và chỉ được gọi tới backend chạy cục bộ trên runner. Không dùng token production hay lưu environment chứa token vào repo.
+
 

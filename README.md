@@ -20,6 +20,7 @@ Tôi dùng repo này để lưu tài liệu và artifacts cho bài HW06. Test ca
 | Chưa chạy | 112 |
 | GitHub Issue đã tạo | 1 (Pool C — user token cập nhật được đơn hàng) |
 | Newman report | Đã tạo: [HTML sample report](reports/newman-sample.html) |
+| CI/CD | Workflow đã push; đang ghi nhận các run mẫu |
 
 Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệu chỉ là bước setup. Báo cáo ghi nhận 8 assertions, trong đó 7 đạt và 1 không đạt có chủ đích vì endpoint trả `200` cho user token ở ca C-22, trong khi kỳ vọng là `401/403`. Không chạy toàn bộ 120 ca.
 
@@ -34,6 +35,7 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 - [Excel test cases và summary](outputs/HW06_23120037/HW06-API-Test-Cases-23120037.xlsx)
 - [Postman collection](postman/HW06-EShop-Sample.postman_collection.json)
 - [Hướng dẫn chạy collection](postman/README.md)
+- [CI/CD report](ci/CI-CD-Report.md)
 - [Evidence](evidence/)
 - [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
 
@@ -53,3 +55,5 @@ Tôi đã tạo một Issue về việc user token cập nhật được trạng
 | Tổng điểm | Chưa tự chấm |
 
 Tôi sẽ tự chấm và cập nhật bảng sau khi hoàn tất các deliverables còn lại.
+
+
