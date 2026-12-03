@@ -5,3 +5,6 @@ node_modules/
 *.sqlite
 *.sqlite3
 *.db
+
+postman/*Local*.postman_environment.json
+postman/*.secret.json

@@ -16,13 +16,12 @@ Tôi dùng repo này để lưu tài liệu và artifacts cho bài HW06. Test ca
 | Test case được thiết kế | 120 (40 mỗi API: 35 ban đầu và 5 mở rộng) |
 | Case đã chạy mẫu | 8 |
 | Đạt | 7 |
-| Không đạt | 1 |
+| Không đạt | 1 — lỗi phân quyền Pool C được tái hiện |
 | Chưa chạy | 112 |
-| Phát hiện cần theo dõi | 3 |
-| GitHub Issue đã tạo | 1 (Pool C — kiểm tra quyền user) |
-| Newman report / CI runs | Chưa có |
+| GitHub Issue đã tạo | 1 (Pool C — user token cập nhật được đơn hàng) |
+| Newman report | Đã tạo: [HTML sample report](reports/newman-sample.html) |
 
-Các số liệu về chạy test chỉ tính test case trong ba bộ Pool A/B/C; request đăng nhập và tạo đơn để chuẩn bị dữ liệu không được tính thành test case riêng.
+Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệu chỉ là bước setup. Báo cáo ghi nhận 8 assertions, trong đó 7 đạt và 1 không đạt có chủ đích vì endpoint trả `200` cho user token ở ca C-22, trong khi kỳ vọng là `401/403`. Không chạy toàn bộ 120 ca.
 
 ## Tài liệu
 
@@ -32,13 +31,15 @@ Các số liệu về chạy test chỉ tính test case trong ba bộ Pool A/B/C
 - [Pool A test cases](task1/API-A-products-search.md)
 - [Pool B test cases](task1/API-B-cart.md)
 - [Pool C test cases](task1/API-C-admin-order-status.md)
-- [Excel test cases và test summary](outputs/HW06_23120037/HW06-API-Test-Cases-23120037.xlsx)
+- [Excel test cases và summary](outputs/HW06_23120037/HW06-API-Test-Cases-23120037.xlsx)
+- [Postman collection](postman/HW06-EShop-Sample.postman_collection.json)
+- [Hướng dẫn chạy collection](postman/README.md)
 - [Evidence](evidence/)
 - [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
 
-## Issue đã tạo
+## Phát hiện Pool C
 
-Tôi đã tạo một Issue về việc user token cập nhật được trạng thái đơn qua endpoint admin. Hai ảnh Pool C trong `evidence/` ghi lại kết quả và cấu hình `{{userToken}}`. Các phát hiện Pool A và Pool B vẫn cần bằng chứng an toàn và Issue riêng trước khi được xem là đã báo cáo.
+Tôi đã tạo một Issue về việc user token cập nhật được trạng thái đơn qua endpoint admin. Báo cáo Newman cho thấy cùng hành vi trong ca C-22. Hai ảnh trong `evidence/` ghi lại request và cấu hình `{{userToken}}` mà không làm lộ JWT.
 
 ## Tự đánh giá
 

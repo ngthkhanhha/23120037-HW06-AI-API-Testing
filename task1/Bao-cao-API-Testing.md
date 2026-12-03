@@ -31,7 +31,7 @@ Mỗi request Postman được thiết lập header `X-Student-Id: 23120037` b�
 | C | Thử `delivered → canceled` trên đơn #1 | Trả `400 Bad Request`, thông báo `Invalid state transition from delivered to canceled`; hành vi đúng kỳ vọng. | `../evidence/C-Delivered-to-Canceled.png`. |
 | C | Tạo đơn #2; gọi endpoint cập nhật trạng thái với user token, chuyển `pending → confirmed` | Trả `200 OK`, `Order status updated`. Đây là dấu hiệu user thường có thể gọi endpoint quản trị. | Hai ảnh kết hợp: `../evidence/C-User-Updates-Order.png` cho URL, body và phản hồi; `../evidence/C-User-Updates-Order-Authorization.png` cho thấy cấu hình Bearer Token là `{{userToken}}`, không lộ JWT. |
 
-Tôi xác nhận được header mã sinh viên trong ảnh evidence riêng. Kết quả các ca trên là chạy mẫu bằng Postman, không phải kết quả Newman. Tôi chưa tạo Newman HTML report và chưa chạy hết các ca đã thiết kế.
+Tôi đã chạy lại 8 ca đại diện bằng Newman trong collection `../postman/HW06-EShop-Sample.postman_collection.json`. Newman gửi 12 request (8 ca kiểm thử và 4 request setup), ghi nhận 8 assertions: 7 đạt và 1 không đạt. Ca C-22 trả `200 OK` khi dùng user token trong khi kỳ vọng là `401/403`, xác nhận lại lỗi phân quyền đã quan sát bằng Postman. Báo cáo HTML là `../reports/newman-sample.html`; report không chứa request/response headers hoặc bodies. Tôi không chạy toàn bộ 120 ca.
 
 ## 4. Kết quả audit test case
 
@@ -59,19 +59,17 @@ Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Pool A và Pool B
 
 ## 6. Phần đã có và phần tôi còn phải hoàn thiện
 
-Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca và kết quả chạy mẫu, ảnh header mã sinh viên và ba ảnh Pool C.
+Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header mã sinh viên và ba ảnh Pool C.
 
-Chưa có trong workspace: Postman collection export, Newman report HTML, AI test-generator diagram tự vẽ và pseudocode, cấu hình và bằng chứng hai lần chạy CI/CD, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, git commit log riêng, README nộp bài với bảng tự đánh giá, và file ZIP đúng định dạng. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
+Các deliverables còn cần hoàn thiện gồm: AI test-generator diagram tự vẽ và pseudocode, cấu hình và bằng chứng hai lần chạy CI/CD, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, git commit log riêng, bảng tự đánh giá và file ZIP đúng định dạng. Postman collection và Newman HTML report đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
 
 ## 7. Tệp và bằng chứng
 
 - [Workbook Excel — test cases và test summary](../outputs/HW06_23120037/HW06-API-Test-Cases-23120037.xlsx)
+- [Postman collection](../postman/HW06-EShop-Sample.postman_collection.json)
+- [Newman HTML report](../reports/newman-sample.html)
 - [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
 - [Thư mục evidence](../evidence/)
 - [AI Audit Report](AI-Audit-Report.md)
 - [AI Critique](AI-Critique.md)
-
-
-
-
 
