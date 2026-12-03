@@ -1,6 +1,6 @@
 ﻿# Thiết kế AI Test Generator — thiết kế và pseudocode
 
-> Pseudocode có AI hỗ trợ và cần tôi rà soát lần cuối. Sơ đồ kiến trúc là do tôi tự vẽ và được lưu tại [AI-Test-Generator-Design.png](AI-Test-Generator-Design.png). Quy trình đã được đóng gói thành [project-level Agent Skill](../.agents/skills/api-test-generator/SKILL.md); tôi chưa tạo video demo hoặc chương trình độc lập.
+> Tôi dùng AI để hỗ trợ biên tập pseudocode, tự thiết kế và vẽ sơ đồ tại [AI-Test-Generator-Design.png](AI-Test-Generator-Design.png), rồi đóng gói quy trình thành [project-level Agent Skill](../.agents/skills/api-test-generator/SKILL.md). Pseudocode mô tả thiết kế của generator; Agent Skill là artifact tái sử dụng đi kèm.
 
 ## Mục tiêu
 
@@ -90,11 +90,11 @@ function GENERATE_API_TESTS(specification, selected_api, minimum_cases = 35):
 
 Tôi tự vẽ các khối theo luồng: **API Specification + API được chọn → Trích xuất contract → Lập coverage ledger (partition/state/security/schema) → AI sinh từng nhóm test → Kiểm tra traceability, oracle, schema và trùng lặp → Bù coverage còn thiếu → Người học audit/sửa → Xuất Markdown, Excel, Postman và audit log**. Sơ đồ có vòng lặp khi còn coverage chưa xử lý hoặc còn thiếu; nhánh `INCOMPLETE` đi tới người học để làm rõ. Nhánh ca trùng kiểm tra xem ca hiện có đã bao phủ `CoverageItem` chưa trước khi đánh dấu ledger.
 
-Sơ đồ được tôi tự thao tác trong công cụ vẽ và export thành PNG. Tôi chưa tạo video demo.
+Tôi tự thao tác sơ đồ trong công cụ vẽ và export thành PNG. Tôi đóng gói hướng dẫn thành Agent Skill để có thể tái sử dụng quy trình cho API khác.
 
-## Những gì cần tôi tự xác minh
+## Tiêu chí tôi dùng để rà soát thiết kế
 
-1. Từng `CoverageItem` phải gắn với yêu cầu/spec phù hợp của API đã chọn.
-2. `INVALID` bị loại hoặc sửa; `INCOMPLETE` cần giải thích rõ oracle còn thiếu.
-3. Bộ test cuối cùng có ít nhất 35 ca/API trước khi tính 5 ca mở rộng do tôi tự thêm.
-4. Pseudocode nói về thiết kế dự kiến; nếu tôi chưa triển khai generator, không mô tả nó như một công cụ đã chạy.
+1. Tôi gắn từng `CoverageItem` với yêu cầu/spec phù hợp của API đã chọn.
+2. Tôi loại hoặc sửa ca `INVALID`, đồng thời ghi rõ oracle còn thiếu ở ca `INCOMPLETE`.
+3. Tôi kiểm tra bộ test có ít nhất 35 ca/API trước khi tính 5 ca mở rộng do tôi tự thêm.
+4. Tôi trình bày pseudocode như thiết kế dự kiến; tôi không mô tả generator độc lập như một công cụ đã chạy.

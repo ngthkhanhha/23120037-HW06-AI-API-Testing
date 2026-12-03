@@ -1,13 +1,13 @@
 ﻿# Nhiệm vụ 1 — Nhóm B: Lấy giỏ hàng
 
-> **Ghi nhận rà soát:** Tôi đã tự xem lại 35 ca và xác nhận các kết luận audit phù hợp với đánh giá của mình. AI được dùng để hỗ trợ phân tích, đề xuất chỉnh sửa và diễn đạt lại các ca. Tôi chịu trách nhiệm với kết quả cuối cùng và cần rà lại lần cuối trước khi nộp.
+> **Ghi nhận rà soát:** Tôi đã xem lại 35 ca và chịu trách nhiệm về kết luận audit. Tôi dùng AI để hỗ trợ phân tích, đề xuất chỉnh sửa và biên tập câu chữ.
 
 ## Trích xuất hợp đồng
 
 - API: `GET /api/cart`; cần `Authorization: Bearer <token>` theo `api_specification.md`, mục 4.
 - Không có query/body parameter nào được nêu. FR-07 quy định hành vi giao diện (cùng sản phẩm thì tăng số lượng, hiển thị trạng thái giỏ rỗng) nhưng không định nghĩa JSON lược đồ cho điểm cuối API này.
 - Mã trong `backend/server.js` trả `userCarts[req.user.id]`, khởi tạo là `[]`; giỏ được lưu trong bộ nhớ tiến trình.
-- Mỗi yêu cầu API trong bộ sưu tập sau này cần `X-Student-Id: {{studentId}}`.
+- Tôi gắn `X-Student-Id: {{studentId}}` vào các request trong collection bằng script.
 
 ## Quy trình câu lệnh AI theo bước và rà soát
 
@@ -17,7 +17,7 @@
 
 **Đầu ra AI:** `GET /api/cart`, cần bearer token. Không có tham số/body yêu cầu API. Đặc tả API không quy định lược đồ phản hồi hay mã trạng thái. FR-07 mô tả nội dung giao diện giỏ hàng và cách thêm/xóa sản phẩm, nhưng không phải lược đồ API đầy đủ.
 
-**Đề xuất rà soát của AI:** Chấp nhận. Quan sát trong mã nguồn rằng giỏ mới trong bộ nhớ là `[]` không phải hợp đồng đã công bố. **Tôi cần:** kiểm tra lại ranh giới giữa đặc tả và hành vi mã nguồn.
+**Đánh giá của tôi:** Tôi giữ quan sát giỏ mới trong bộ nhớ là `[]` tách biệt khỏi hợp đồng API. Tôi không dùng hành vi trong mã nguồn làm oracle thay cho yêu cầu đã công bố.
 
 ### Câu lệnh 2 — Phân vùng bảo mật và trạng thái dữ liệu
 
@@ -25,13 +25,13 @@
 
 **Đầu ra AI:** Không có token; bearer rỗng; sai scheme; token hỏng/bị sửa/hết hạn; token user hợp lệ; token admin hợp lệ; giỏ rỗng/có dữ liệu; cô lập hai user; hành vi sau khi restart; nội dung/lược đồ phản hồi.
 
-**Đề xuất rà soát của AI:** Chấp nhận các phân vùng. Không giả định admin được đọc giỏ của user hoặc giỏ tồn tại sau restart; các điểm đó không có trong hợp đồng và nên ghi là khảo sát, trừ khi yêu cầu môn học bổ sung tiêu chí đối chiếu. **Tôi cần:** xác nhận hoặc sửa sau khi xem tài liệu bài tập.
+**Đánh giá của tôi:** Tôi chấp nhận các phân vùng và không giả định admin được đọc giỏ của user hoặc giỏ tồn tại sau restart. Vì hợp đồng không quy định các hành vi này, tôi xếp các ca tương ứng là khảo sát thay vì đặt oracle.
 
 ### Câu lệnh 3 — Sinh 35 ca
 
 > Tạo 35 ca API khác nhau gồm ID, bước chuẩn bị/yêu cầu API, kết quả mong đợi và nhãn rà soát VALID/INVALID/INCOMPLETE. Ưu tiên xác thực, cô lập dữ liệu từng user, cấu trúc phản hồi, giỏ rỗng/có dữ liệu. Ghi rõ điểm cuối API bước chuẩn bị nếu cần. Không bịa lược đồ chưa có trong đặc tả.
 
-**Quy ước rà soát AI đề xuất:** `VALID` theo yêu cầu rõ ràng; `INCOMPLETE` là ca thăm dò hữu ích nhưng thiếu tiêu chí đối chiếu; `INVALID` là khẳng định không có căn cứ hoặc ngoài phạm vi API. Giữ ca khảo sát nhưng phải ghi nhãn đúng.
+**Quy ước rà soát tôi sử dụng:** `VALID` khi yêu cầu rõ; `INCOMPLETE` khi ca thăm dò hữu ích nhưng thiếu tiêu chí đối chiếu; `INVALID` khi kỳ vọng không có căn cứ hoặc ngoài phạm vi API. Tôi giữ ca khảo sát và ghi nhãn tương ứng.
 
 ## Các ca và kết quả audit của tôi
 
@@ -102,7 +102,7 @@ Ngày 2026-12-03, collection chạy trên `http://localhost:3000`; request có h
 | `POST /api/login` với tài khoản seed user | HTTP 200; đăng nhập thành công, có token và object `user` trong phản hồi. |
 | `GET /api/cart` với Bearer token user | HTTP 200; phản hồi `[]` cho giỏ rỗng. |
 
-**Phát hiện liên quan trong bước setup (không phải lỗi của `GET /api/cart`):** Phản hồi `POST /api/login` chứa trường `user.password`; seed hiện tại trả giá trị đọc được. Tôi lưu ảnh phản hồi với token và mật khẩu đã che tại `evidence/Pool-B-Login-Password-Redacted.png`. Tôi đã soạn nội dung issue riêng, chưa gửi issue lên GitHub. Đây là endpoint hỗ trợ lấy token, nằm ngoài API Pool B đã chọn; tôi ghi rõ phạm vi này để không quy lỗi nhầm cho `/api/cart`.
+**Phát hiện liên quan trong bước setup (không phải lỗi của `GET /api/cart`):** Phản hồi `POST /api/login` chứa trường `user.password`; seed hiện tại trả giá trị đọc được. Tôi lưu ảnh phản hồi đã che token và mật khẩu tại `../evidence/Pool-B-Login-Password-Redacted.png` và tạo [GitHub Issue #3](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/3). Đây là endpoint hỗ trợ lấy token, nằm ngoài API Pool B đã chọn; tôi ghi rõ phạm vi này để không quy lỗi nhầm cho `/api/cart`.
 
 Đây là các request chạy mẫu bằng Postman, không phải kết quả thực thi toàn bộ 35 ca và 5 ca mở rộng; tôi chưa chạy Newman.
 

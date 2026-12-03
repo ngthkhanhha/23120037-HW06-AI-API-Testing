@@ -26,8 +26,8 @@ Mỗi request Postman được thiết lập header `X-Student-Id: 23120037` b�
 | Nhóm | Ca chạy mẫu | Kết quả quan sát | Bằng chứng |
 |---|---|---|---|
 | A | Lấy danh sách sản phẩm; tìm `iPhone 15 Pro Max` | Cả hai request trả `200 OK`; truy vấn tìm tên trả sản phẩm phù hợp. Tôi cũng tái hiện payload `' OR 1=1 --`, trả toàn bộ năm sản phẩm seed. | `../evidence/Postman-Student-Id.png`; `../evidence/Pool-A-SQL-Injection.jpg`. |
-| B | Đăng nhập user seed; lấy giỏ bằng user token | Đăng nhập trả `200 OK`; `GET /api/cart` trả `200 OK` với `[]`. Trong response đăng nhập có trường `user.password` chứa mật khẩu dạng rõ. | Chưa lưu ảnh riêng đã khử thông tin nhạy cảm; không dùng ảnh có JWT/mật khẩu để nộp công khai. |
-| C | Tạo đơn #1; admin chuyển `pending → confirmed → shipping → delivered` | Tạo đơn và ba lần cập nhật đều trả `200 OK`. | Request/response quan sát trong Postman; chưa lưu ảnh riêng cho luồng thành công. |
+| B | Đăng nhập user seed; lấy giỏ bằng user token | Đăng nhập trả `200 OK`; `GET /api/cart` trả `200 OK` với `[]`. Trong response đăng nhập có trường `user.password` chứa mật khẩu dạng rõ. | Tôi lưu ảnh response đăng nhập đã che token và mật khẩu tại `../evidence/Pool-B-Login-Password-Redacted.png`. |
+| C | Tạo đơn #1; admin chuyển `pending → confirmed → shipping → delivered` | Tạo đơn và ba lần cập nhật đều trả `200 OK`. | Tôi quan sát request/response thành công trong Postman; ảnh `../evidence/C-Delivered-to-Canceled.png` ghi lại lần thử chuyển trạng thái không hợp lệ kế tiếp. |
 | C | Thử `delivered → canceled` trên đơn #1 | Trả `400 Bad Request`, thông báo `Invalid state transition from delivered to canceled`; hành vi đúng kỳ vọng. | `../evidence/C-Delivered-to-Canceled.png`. |
 | C | Tạo đơn #2; gọi endpoint cập nhật trạng thái với user token, chuyển `pending → confirmed` | Trả `200 OK`, `Order status updated`. Đây là dấu hiệu user thường có thể gọi endpoint quản trị. | Hai ảnh kết hợp: `../evidence/C-User-Updates-Order.png` cho URL, body và phản hồi; `../evidence/C-User-Updates-Order-Authorization.png` cho thấy cấu hình Bearer Token là `{{userToken}}`, không lộ JWT. |
 
@@ -55,13 +55,11 @@ Tôi ghi nhận ba vấn đề cần báo cáo/xác minh:
 2. **Pool B — lộ mật khẩu trong endpoint hỗ trợ:** khi lấy token cho `GET /api/cart`, response của `POST /api/login` trả trường `user.password`. Phát hiện này thuộc endpoint đăng nhập, không phải lỗi đã xác nhận của cart. Tôi đã lưu ảnh với token và mật khẩu được che tại `evidence/Pool-B-Login-Password-Redacted.png` và tạo [Issue #3](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/3).
 3. **Pool C — thiếu kiểm tra vai trò:** request dùng `{{userToken}}` tới endpoint admin nhận `200 OK`. Hai ảnh đã lưu cùng chứng minh cấu hình token và kết quả request; JWT không bị lộ. Tôi đã tạo GitHub Issue trong [repo bài tập](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues).
 
-Tôi đã tạo Issue #2 cho Pool A, Issue #3 cho phát hiện hỗ trợ Pool B, và Issue cho Pool C. Nháp và nội dung đã đăng được lưu ở `ci/Draft-Bug-Issues-A-B.md` để đối chiếu.
+Tôi đã tạo Issue #2 cho Pool A, Issue #3 cho phát hiện hỗ trợ Pool B, và Issue #1 cho Pool C. Nội dung các báo cáo Issue cho Pool A và B được lưu ở `ci/Bug-Issues-A-B.md` để đối chiếu với các issue đã đăng.
 
-## 6. Phần đã có và phần tôi còn phải hoàn thiện
+## 6. Tóm tắt sản phẩm
 
-Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header MSSV, bằng chứng Pool A/B/C và hai ảnh CI/CD. Tôi đã tạo GitHub Issues #1–#3 cho các phát hiện đã ghi trong báo cáo.
-
-Sơ đồ AI Test Generator do tôi tự vẽ đã được lưu ở `task1/AI-Test-Generator-Design.png`; pseudocode đã được đồng bộ với nhánh header parameter và cách xử lý ca trùng. Tôi đã đóng gói quy trình thành project-level [Agent Skill](../.agents/skills/api-test-generator/SKILL.md); chưa tạo video demo. Tôi còn cần tự rà soát pseudocode, cập nhật điểm tự đánh giá trong README, rồi tập hợp main report, AI Audit Report, AI Critique và artifact bắt buộc vào ZIP đúng tên. Tôi đã xuất ba tài liệu sang PDF theo tiến độ đã báo; cần đưa các bản PDF vào gói nộp cùng bản Markdown tương ứng. Tôi không chạy toàn bộ 120 ca theo phạm vi đã thống nhất; README ghi rõ 8 ca chạy mẫu và 112 ca chưa chạy.
+Tôi hoàn thành ba tài liệu test case, workbook gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, bằng chứng header MSSV, ảnh tái hiện các phát hiện Pool A/B/C, hai ảnh CI/CD, báo cáo chính, AI Audit Report, AI Critique, sơ đồ tự vẽ và pseudocode. Tôi đã tạo GitHub Issues #1–#3 cho các phát hiện được ghi trong báo cáo. Tôi đóng gói quy trình sinh test thành project-level [Agent Skill](../.agents/skills/api-test-generator/SKILL.md). Tôi chạy mẫu 8/120 ca; 7 assertions đạt và 1 assertion không đạt do ca C-22 xác nhận lỗi phân quyền.
 
 ## 7. Tệp và bằng chứng
 

@@ -1,4 +1,4 @@
-# Nháp GitHub Issues cho Pool A và B
+# Nội dung GitHub Issues cho Pool A và B
 
 Các nội dung dưới đây đã được rà soát và dùng để tạo issue. Phát hiện Pool B được ghi rõ là ở endpoint hỗ trợ đăng nhập, không quy thành lỗi của `GET /api/cart`.
 

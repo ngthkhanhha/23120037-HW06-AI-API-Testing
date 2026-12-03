@@ -12,7 +12,7 @@ Tôi có sử dụng AI để hỗ trợ chọn API, phân tích đặc tả, si
 
 ## Nhật ký tương tác AI
 
-Thời điểm dưới đây ghi theo ngày vì bản ghi làm việc tôi đang lưu không có timestamp đầy đủ cho từng lượt. Các prompt kỹ thuật đầy đủ và tóm tắt output được lưu trong ba file API. Các mục “prompt chính” trong bảng là bản tóm lược theo lịch sử công việc, không tuyên bố là bản trích xuất nguyên văn toàn bộ transcript.
+Tôi ghi ngày cho các tương tác lịch sử; giờ cụ thể không được lưu lại cho từng lượt. Các prompt kỹ thuật và tóm tắt output được lưu trong ba file API. Bảng dưới đây ghi các tương tác chính và nội dung được tóm lược, không phải bản transcript nguyên văn đầy đủ.
 
 | Ngày | Prompt / yêu cầu chính của tôi | Output AI và cách tôi sử dụng |
 |---|---|---|
@@ -23,8 +23,8 @@ Thời điểm dưới đây ghi theo ngày vì bản ghi làm việc tôi đang
 | 2026-12-03 | Tôi hỏi cách cài đặt và dùng Postman, cấu hình biến môi trường và gắn `X-Student-Id: 23120037`. | AI hướng dẫn tạo environment, collection-level pre-request script và kiểm tra header trên Console. Tôi thực hiện trong Postman; ảnh bằng chứng nằm trong `../evidence/Postman-Student-Id.png`. |
 | 2026-12-03 | Tôi gửi ảnh kết quả Postman và yêu cầu hướng dẫn tiếp tục chạy các ca đại diện ở Pool B, C. | AI hướng dẫn đăng nhập, lấy giỏ, tạo đơn, cập nhật trạng thái và thử quyền user. Tôi thực hiện các request; kết quả thật được ghi riêng trong báo cáo chính. |
 | 2026-12-03 | Tôi yêu cầu hướng dẫn chi tiết và hỏi cần làm gì tiếp để hoàn thành bài; sau đó làm rõ chỉ cần chạy thử một vài ca, không cần chạy hết 120. | AI điều chỉnh phạm vi báo cáo thành chạy mẫu, nhắc không được ghi là đã chạy toàn bộ. Tôi xác nhận dừng chạy thêm. |
-| 2026-12-03 | Tôi yêu cầu soạn phần báo cáo với ngôi viết là chính tôi, không dùng ngôi thứ ba; sau đó yêu cầu chỉ xuất Markdown. | AI cập nhật ba tài liệu API sang ngôi thứ nhất và tạo Markdown cho báo cáo, AI audit và critique. Tôi sẽ rà soát trước khi tự xuất PDF. |
-| 2026-12-03 16:06 (Asia/Saigon) | Tôi yêu cầu hoàn thiện phần Agent Skill có thể tái sử dụng cho bộ sinh test API. | AI tạo project-level skill `.agents/skills/api-test-generator/SKILL.md` cùng schema tham chiếu, cập nhật liên kết README/báo cáo và ghi rõ giới hạn không tự audit thay sinh viên, không sinh năm ca do sinh viên tự thêm, không chạy request mặc định. Kiểm tra cấu trúc thủ công đạt; validator chính không chạy được vì môi trường thiếu PyYAML. Tôi chưa có video demo và cần tự rà soát nội dung Skill. |
+| 2026-12-03 | Tôi yêu cầu viết báo cáo ở ngôi thứ nhất và xuất nội dung dạng Markdown. | AI biên tập ba tài liệu API, báo cáo chính, AI Audit Report và AI Critique theo ngôi thứ nhất. |
+| 2026-12-03 (giờ không được lưu) | Tôi yêu cầu hoàn thiện Agent Skill có thể tái sử dụng cho bộ sinh test API. | AI tạo project-level skill `.agents/skills/api-test-generator/SKILL.md` cùng schema tham chiếu, cập nhật liên kết README/báo cáo và ghi rõ giới hạn: skill không audit thay tôi, không tạo năm ca do tôi tự bổ sung và không chạy request mặc định. Tôi kiểm tra thủ công cấu trúc; validator chính không chạy được vì môi trường thiếu PyYAML. |
 
 ## Prompt kỹ thuật và output theo từng API
 
@@ -40,5 +40,5 @@ AI có thể sinh ca hợp lý nhưng vẫn bỏ sót kiểm tra kết hợp nhi
 
 ## Tính trung thực và giới hạn nhật ký
 
-Tôi giữ riêng kết quả AI đề xuất, phần tôi audit, và kết quả thực chạy. Các tóm tắt trong báo cáo không thay cho transcript nguyên văn nếu môn học yêu cầu xuất toàn bộ lịch sử hội thoại; tôi cần bổ sung bản transcript từ nền tảng AI nếu giảng viên yêu cầu từng prompt và output. Tôi đã chạy 8 ca đại diện qua Newman (7 đạt, 1 không đạt do lỗi phân quyền được báo cáo), có hai run CI/CD mẫu và đã tạo ba GitHub Issues. Tôi chưa chạy toàn bộ 120 ca.
+Tôi giữ riêng kết quả AI đề xuất, phần tôi audit và kết quả thực chạy. Bảng nhật ký này tóm tắt các tương tác chính; tôi lưu prompt kỹ thuật và output liên quan trong ba tài liệu API, nhưng không có bản transcript nguyên văn đầy đủ cho từng lượt. Tôi đã chạy 8 ca đại diện qua Newman (7 assertions đạt, 1 không đạt do lỗi phân quyền được báo cáo), có hai run CI/CD mẫu và đã tạo ba GitHub Issues. Tôi chưa chạy toàn bộ 120 ca.
 

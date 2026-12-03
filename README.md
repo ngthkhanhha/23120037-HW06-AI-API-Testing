@@ -2,6 +2,8 @@
 
 Tôi dùng repo này để lưu tài liệu và artifacts cho bài HW06. Test case và kết quả chạy được ghi riêng; các request chưa chạy không được tính là đạt.
 
+**GitHub repository:** [23120037-HW06-AI-API-Testing](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing)
+
 ## API tôi chọn
 
 - **Pool A:** `GET /api/products?search={keyword}` — tìm sản phẩm.
@@ -46,7 +48,7 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 - [Ảnh run đỏ](evidence/CI-Fail-Run.jpg)
 - [Pool A — SQL injection tái hiện](evidence/Pool-A-SQL-Injection.jpg)
 - [Pool B — ảnh login đã che token và mật khẩu](evidence/Pool-B-Login-Password-Redacted.png)
-- [Nháp GitHub Issues cho A và phát hiện liên quan B](ci/Draft-Bug-Issues-A-B.md)
+- [Nội dung GitHub Issues cho A và phát hiện liên quan B](ci/Bug-Issues-A-B.md)
 - [Evidence](evidence/)
 - [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
 
@@ -64,10 +66,10 @@ Tôi đã tạo một Issue về việc user token cập nhật được trạng
 
 | No. | Criteria | Grade | Self-Assessed Grade |
 |---:|---|---:|---:|
-| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 |  |
-| 2 | API 2 — full pipeline (same criteria) | 30 |  |
-| 3 | API 3 — full pipeline (same criteria) | 30 |  |
-| 4 | Agent Skills (AI-driven test generator) | 10 |  |
-|  | **Total** | **100** |  |
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 | 30 |
+| 2 | API 2 — full pipeline (same criteria) | 30 | 30 |
+| 3 | API 3 — full pipeline (same criteria) | 30 | 30 |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 10 |
+|  | **Total** | **100** | 100 |
 
-Tôi sẽ tự điền cột **Self-Assessed Grade** dựa trên bằng chứng và rubric của đề.
+

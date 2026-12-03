@@ -1,6 +1,6 @@
 ﻿# Nhiệm vụ 1 — Nhóm A: Tìm kiếm sản phẩm
 
-> **Ghi nhận rà soát:** Tôi đã tự xem lại 35 ca và xác nhận các kết luận audit phù hợp với đánh giá của mình. AI được dùng để hỗ trợ phân tích, đề xuất chỉnh sửa và diễn đạt lại các ca. Tôi chịu trách nhiệm với kết quả cuối cùng và cần rà lại lần cuối trước khi nộp.
+> **Ghi nhận rà soát:** Tôi đã xem lại 35 ca và chịu trách nhiệm về kết luận audit. Tôi dùng AI để hỗ trợ phân tích, đề xuất chỉnh sửa và biên tập câu chữ.
 
 ## Phạm vi và nguồn
 
@@ -9,12 +9,12 @@
 - Đặc tả API: `api_specification.md`, mục 3.1. Tham số truy vấn `search` là tùy chọn và dùng để tìm theo tên sản phẩm.
 - Yêu cầu SUT: `README.md` mô tả hành vi mong muốn của ứng dụng; đặc tả API không quy định mã trạng thái, JSON lược đồ chính xác, phân biệt hoa/thường, xử lý khoảng trắng, hoặc hành vi với tham số truy vấn sai/lặp lại.
 - Mã nguồn đã xem: tuyến xử lý `/api/products` trong `backend/server.js`.
-- Kết quả nền quan sát được sau khi mẫu: không có tham số và `search=` đều trả HTTP 200 cùng năm sản phẩm. Từ khóa không khớp thông thường (`keyboard`) trả HTTP 200 và `[]`.
-- Mọi yêu cầu API Postman sau này phải có `X-Student-Id: {{studentId}}`; thay biến bằng Mã sinh viên thật trước khi chạy và chụp bằng chứng.
+- Tôi quan sát được rằng request không có tham số và `search=` đều trả HTTP 200 cùng năm sản phẩm. Từ khóa không khớp thông thường (`keyboard`) trả HTTP 200 và `[]`.
+- Tôi gắn `X-Student-Id: {{studentId}}` vào các request Postman bằng collection script; ảnh bằng chứng ghi lại giá trị MSSV thực tế.
 
 ## Quy trình tạo ca kiểm thử có AI hỗ trợ
 
-Đây là quy trình tạo theo từng bước, không phải một yêu cầu chung kiểu “tạo tất cả test”. Lưu tài liệu cùng bài nộp để giữ lại câu lệnh và quá trình rà soát.
+Tôi dùng quy trình tạo theo từng bước thay vì một yêu cầu chung kiểu “tạo tất cả test”, và ghi lại các prompt cùng kết quả audit trong tài liệu này.
 
 ### Câu lệnh 1 — Trích xuất hợp đồng API
 
@@ -93,7 +93,7 @@ Tôi đã tự rà soát từng ca dưới đây và xác nhận các kết lu�
 | `GET /api/products?search=keyboard` | 200; mảng rỗng |
 | `GET /api/products?search=%27%20OR%201%3D1%20--` | 200; trả cả năm sản phẩm, kể cả sản phẩm không liên quan từ khóa |
 
-Kết quả cuối phù hợp với dấu hiệu chèn mã SQL: mã trong `backend/server.js` ghép trực tiếp `search` vào SQL. Ghi nhận đây là bug tiềm năng và tái hiện bằng Postman với header `X-Student-Id: 23120037` trước khi tạo issue. Không ghi là đã có GitHub issue nếu chưa tạo thật.
+Kết quả thực nghiệm phù hợp với lỗi chèn mã SQL: mã trong `backend/server.js` ghép trực tiếp `search` vào SQL. Tôi tái hiện bằng Postman với header `X-Student-Id: 23120037`, lưu ảnh tại `../evidence/Pool-A-SQL-Injection.jpg` và tạo [GitHub Issue #2](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/2).
 
 ## Lịch sử rà soát
 
@@ -122,11 +122,11 @@ Tôi đã chạy một số request đại diện trên `http://localhost:3000`,
 | `GET /api/products` | HTTP 200; trả mảng sản phẩm mẫu. |
 | `GET /api/products?search=iPhone 15 Pro Max` | HTTP 200; trả sản phẩm iPhone khớp từ khóa. |
 
-Đây là các request chạy mẫu, không phải Newman report và không đại diện cho toàn bộ bộ test. Tôi chưa lưu ảnh kết quả riêng cho request tìm kiếm.
+Đây là các request chạy mẫu, không phải Newman report và không đại diện cho toàn bộ bộ test. Tôi ghi kết quả Newman tổng hợp trong báo cáo chính và lưu ảnh riêng cho lần tái hiện SQL injection.
 
 ## Việc còn lại cho báo cáo cuối
 
-Tôi cần bổ sung collection Postman đã export, Newman report, bảng kết quả các ca mẫu và issue có ảnh đã che thông tin nhạy cảm nếu quyết định báo bug. Các mục này chưa có trong thư mục hiện tại.
+Tôi lưu collection Postman, Newman HTML report, workbook và bằng chứng lỗi trong repo. Tôi dùng kết quả chạy mẫu để đối chiếu với các ca được thiết kế; các ca chưa thực thi không được tính là đạt.
 
 
 

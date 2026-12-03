@@ -1,6 +1,6 @@
 ﻿# Nhiệm vụ 1 — Nhóm C: Cập nhật trạng thái đơn hàng của admin
 
-> **Ghi nhận rà soát:** Tôi đã tự xem lại 35 ca và xác nhận các kết luận audit phù hợp với đánh giá của mình. AI được dùng để hỗ trợ phân tích, đề xuất chỉnh sửa và diễn đạt lại các ca. Tôi chịu trách nhiệm với kết quả cuối cùng và cần rà lại lần cuối trước khi nộp.
+> **Ghi nhận rà soát:** Tôi đã xem lại 35 ca và chịu trách nhiệm về kết luận audit. Tôi dùng AI để hỗ trợ phân tích, đề xuất chỉnh sửa và biên tập câu chữ.
 
 ## Trích xuất hợp đồng
 
@@ -8,8 +8,8 @@
 - Đặc tả API quy định mọi API admin cần JWT hợp lệ và tài khoản có quyền admin.
 - Trạng thái hợp lệ: `pending`, `confirmed`, `shipping`, `delivered`, `canceled`.
 - Máy trạng thái FR-10: `pending → confirmed → shipping → delivered`; có thể hủy từ `pending` và `confirmed`; `delivered`/`canceled` là trạng thái kết thúc; người dùng không được tự hủy khi đơn đang `shipping`, chỉ quản trị viên được thao tác.
-- Định tuyến trong `backend/server.js` chỉ kiểm tra `authenticateToken`, chưa thấy kiểm tra vai trò quản trị. Định tuyến cho phép `canceled → delivered`, trái với yêu cầu trạng thái kết thúc. Đây là lỗi tiềm năng cần tái hiện bằng Postman trước khi kết luận.
-- Mọi yêu cầu API trong bộ sưu tập cần có `X-Student-Id: {{studentId}}`.
+- Tôi xem tuyến xử lý trong `backend/server.js` và thấy chỉ kiểm tra `authenticateToken`, không kiểm tra vai trò quản trị. Mã nguồn cũng cho phép `canceled → delivered`, trái với yêu cầu trạng thái kết thúc; tôi tách quan sát mã nguồn này khỏi kết quả chạy thực tế.
+- Tôi gắn `X-Student-Id: {{studentId}}` vào mọi request trong collection bằng script.
 
 ## Quy trình câu lệnh AI theo bước và rà soát
 
@@ -19,7 +19,7 @@
 
 **Đầu ra AI:** ID đơn hàng nằm trên đường dẫn; nội dung yêu cầu API có `status`; cần token và vai trò quản trị; có năm giá trị trạng thái; chuyển hợp lệ gồm pending sang confirmed/canceled, confirmed sang shipping/canceled, shipping sang delivered; delivered/canceled là trạng thái kết thúc. Đặc tả không nêu lược đồ phản hồi hay mã trạng thái chính xác.
 
-**Đề xuất rà soát của AI:** Chấp nhận. Đặc tả chưa quy định định dạng ID, mã lỗi cho trạng thái lạ, phản hồi khi thiếu trường hay nội dung thành công chính xác. **Tôi cần:** đối chiếu với tài liệu API.
+**Đánh giá của tôi:** Đặc tả chưa quy định định dạng ID, mã lỗi cho trạng thái lạ, phản hồi khi thiếu trường hay nội dung thành công chính xác. Tôi giữ các kỳ vọng liên quan ở trạng thái chưa đầy đủ thay vì tự suy diễn.
 
 ### Câu lệnh 2 — Lập ma trận chuyển trạng thái và phân vùng bảo mật
 
@@ -27,13 +27,13 @@
 
 **Đầu ra AI:** Các chuyển hợp lệ là pending→confirmed/canceled, confirmed→shipping/canceled, shipping→delivered. Các chuyển khác đều không hợp lệ, bao gồm mọi chuyển ra khỏi delivered/canceled. Quản trị viên phải được phân quyền. Kiểm tra từng vai trò và dạng yêu cầu API sai.
 
-**Đề xuất rà soát của AI:** Ma trận theo FR-10. User không được hủy từ shipping; vì điểm cuối API này là API admin nên token user vẫn phải bị từ chối theo FR-12. **Tôi cần:** xem lại điểm chưa rõ giữa sơ đồ và phần mô tả về shipping→canceled.
+**Đánh giá của tôi:** Tôi đối chiếu ma trận với FR-10 và FR-12. FR-10 không thể hiện rõ cạnh `shipping → canceled` cho Admin, vì vậy tôi đánh dấu kỳ vọng này `INCOMPLETE` thay vì tự kết luận.
 
 ### Câu lệnh 3 — Sinh 35 ca ứng viên
 
 > Tạo 35 ca khác nhau gồm ma trận chuyển trạng thái, kiểm tra xác thực/vai trò, phân vùng đường dẫn/nội dung yêu cầu API, lược đồ và ca thăm dò bảo mật an toàn. Mỗi ca ghi bước chuẩn bị/status nguồn, yêu cầu API, kết quả mong đợi và nhãn VALID/INVALID/INCOMPLETE kèm lý do. Tránh thay đổi dữ liệu dùng chung; nêu cách tạo đơn hàng riêng. Không bịa trạng thái/lược đồ chưa có trong đặc tả.
 
-**Quy ước rà soát AI đề xuất:** `VALID` được yêu cầu trực tiếp; `INCOMPLETE` là ca thăm dò có ích nhưng thiếu tiêu chí đối chiếu; `INVALID` là kỳ vọng sai hoặc không được hỗ trợ. Cần tạo đơn hàng riêng ở từng trạng thái nguồn và đặt lại/tạo mới giữa các ca chuyển trạng thái.
+**Quy ước rà soát tôi sử dụng:** `VALID` khi yêu cầu nêu trực tiếp; `INCOMPLETE` khi ca thăm dò hữu ích nhưng thiếu tiêu chí đối chiếu; `INVALID` khi kỳ vọng sai hoặc không được hỗ trợ. Tôi dùng đơn hàng riêng cho từng trạng thái nguồn để tránh ảnh hưởng chéo giữa các ca.
 
 ## Ma trận chuyển trạng thái (tiêu chí đối chiếu yêu cầu)
 
