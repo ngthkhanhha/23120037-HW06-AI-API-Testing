@@ -58,15 +58,14 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 
 Tôi đã tạo một Issue về việc user token cập nhật được trạng thái đơn qua endpoint admin. Báo cáo Newman cho thấy cùng hành vi trong ca C-22. Hai ảnh trong `evidence/` ghi lại request và cấu hình `{{userToken}}` mà không làm lộ JWT.
 
-## Tự đánh giá
+## Self-Assessment
 
-| Tiêu chí | Điểm tự đánh giá |
-|---|---|
-| Pool A — pipeline kiểm thử | Chưa tự chấm |
-| Pool B — pipeline kiểm thử | Chưa tự chấm |
-| Pool C — pipeline kiểm thử | Chưa tự chấm |
-| AI Audit Report và AI Critique | Chưa tự chấm |
-| AI Test Generator và CI/CD | Chưa tự chấm |
-| Tổng điểm | Chưa tự chấm |
+| No. | Criteria | Grade | Self-Assessed Grade |
+|---:|---|---:|---:|
+| 1 | API 1 — full pipeline (generate + audit + extend + execute + bugs) | 30 |  |
+| 2 | API 2 — full pipeline (same criteria) | 30 |  |
+| 3 | API 3 — full pipeline (same criteria) | 30 |  |
+| 4 | Agent Skills (AI-driven test generator) | 10 |  |
+|  | **Total** | **100** |  |
 
-Tôi sẽ tự chấm và cập nhật bảng sau khi hoàn tất các deliverables còn lại.
+Tôi sẽ tự điền cột **Self-Assessed Grade** dựa trên bằng chứng và rubric của đề.
