@@ -18,7 +18,7 @@ Tôi dùng repo này để lưu tài liệu và artifacts cho bài HW06. Test ca
 | Đạt | 7 |
 | Không đạt | 1 — lỗi phân quyền Pool C được tái hiện |
 | Chưa chạy | 112 |
-| GitHub Issue đã tạo | 1 (Pool C — user token cập nhật được đơn hàng) |
+| GitHub Issue đã tạo | 3 (Pool A — SQL injection; phát hiện đăng nhập liên quan Pool B — lộ password; Pool C — user token cập nhật được đơn hàng) |
 | Newman report | Đã tạo: [HTML sample report](reports/newman-sample.html) |
 | CI/CD | Run xanh 8/8: [#3](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/actions/runs/47063194600); run đỏ 7/8 với lỗi C-22: [#2](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/actions/runs/47062892437) |
 
@@ -44,6 +44,12 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 - [Nháp GitHub Issues cho A và phát hiện liên quan B](ci/Draft-Bug-Issues-A-B.md)
 - [Evidence](evidence/)
 - [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
+
+## GitHub Issues đã tạo
+
+- [#2 — Pool A: SQL injection trong API tìm kiếm sản phẩm](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/2)
+- [#3 — Phát hiện liên quan khi chuẩn bị Pool B: `/api/login` trả về mật khẩu](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/3). Đây là lỗi ở endpoint hỗ trợ đăng nhập, không phải lỗi của `GET /api/cart`.
+- [#1 — Pool C: user token cập nhật được đơn hàng](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/1)
 
 ## Phát hiện Pool C
 

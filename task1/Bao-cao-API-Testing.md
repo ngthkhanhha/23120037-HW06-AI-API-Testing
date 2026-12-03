@@ -51,11 +51,11 @@ Nhãn `INCOMPLETE` chủ yếu phản ánh tiêu chí chưa được đặc tả
 
 Tôi ghi nhận ba vấn đề cần báo cáo/xác minh:
 
-1. **Pool A — SQL injection:** payload `' OR 1=1 --` trả `200 OK` và cả năm sản phẩm seed. Tôi đã lưu ảnh tái hiện tại `evidence/Pool-A-SQL-Injection.jpg` và soạn nội dung issue. Chưa gửi issue lên GitHub.
-2. **Pool B — lộ mật khẩu trong endpoint hỗ trợ:** khi lấy token cho `GET /api/cart`, response của `POST /api/login` trả trường `user.password`. Phát hiện này thuộc endpoint đăng nhập, không phải lỗi đã xác nhận của cart. Tôi đã lưu ảnh với token và mật khẩu được che tại `evidence/Pool-B-Login-Password-Redacted.png` và soạn issue riêng. Chưa gửi issue lên GitHub.
+1. **Pool A — SQL injection:** payload `' OR 1=1 --` trả `200 OK` và cả năm sản phẩm seed. Tôi đã lưu ảnh tái hiện tại `evidence/Pool-A-SQL-Injection.jpg` và tạo [Issue #2](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/2).
+2. **Pool B — lộ mật khẩu trong endpoint hỗ trợ:** khi lấy token cho `GET /api/cart`, response của `POST /api/login` trả trường `user.password`. Phát hiện này thuộc endpoint đăng nhập, không phải lỗi đã xác nhận của cart. Tôi đã lưu ảnh với token và mật khẩu được che tại `evidence/Pool-B-Login-Password-Redacted.png` và tạo [Issue #3](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues/3).
 3. **Pool C — thiếu kiểm tra vai trò:** request dùng `{{userToken}}` tới endpoint admin nhận `200 OK`. Hai ảnh đã lưu cùng chứng minh cấu hình token và kết quả request; JWT không bị lộ. Tôi đã tạo GitHub Issue trong [repo bài tập](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues).
 
-Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Nội dung nháp cho Pool A và phát hiện hỗ trợ Pool B nằm ở `ci/Draft-Bug-Issues-A-B.md`; tôi cần xem lại trước khi đăng công khai.
+Tôi đã tạo Issue #2 cho Pool A, Issue #3 cho phát hiện hỗ trợ Pool B, và Issue cho Pool C. Nháp và nội dung đã đăng được lưu ở `ci/Draft-Bug-Issues-A-B.md` để đối chiếu.
 
 ## 6. Phần đã có và phần tôi còn phải hoàn thiện
 

@@ -1,76 +1,72 @@
-# Issue drafts for Pools A and B
+# Nháp GitHub Issues cho Pool A và B
 
-These drafts are prepared for review. They have **not** been submitted to GitHub. Attach the matching redacted/local evidence file if you decide to create the issues. The Pool B finding came from the login request used to obtain a token for Pool B; it is a related setup/API finding, not a defect in `GET /api/cart` itself.
+Các nội dung dưới đây đã được rà soát và dùng để tạo issue. Phát hiện Pool B được ghi rõ là ở endpoint hỗ trợ đăng nhập, không quy thành lỗi của `GET /api/cart`.
 
 ---
 
-## Pool A — SQL injection in product search returns the full catalog
+## Pool A — SQL injection trong API tìm kiếm sản phẩm
 
-**Suggested title:** `Pool A: SQL injection in product search returns all products`
+**Tiêu đề:** `Pool A: SQL injection trong API tìm kiếm sản phẩm trả về toàn bộ sản phẩm`
 
-### Description
+### Mô tả
 
-I tested the product-search endpoint with a SQL metacharacter payload. The search input appears to be inserted into the SQL statement, so the injected condition returns the entire product catalog instead of treating the input as a search string.
+Tôi gửi một chuỗi SQL injection vào tham số tìm kiếm. API trả về toàn bộ danh mục sản phẩm thay vì coi chuỗi đó là dữ liệu tìm kiếm.
 
 ### Endpoint
 
 `GET /api/products?search=%27%20OR%201%3D1%20--`
 
-Decoded `search` value: `' OR 1=1 --`
+Giá trị `search` sau khi giải mã: `' OR 1=1 --`
 
-### Steps to reproduce
+### Các bước tái hiện
 
-1. Start the seeded EShop server locally.
-2. Send the GET request above from Postman.
-3. Inspect the status and response body.
+1. Khởi động EShop đã khởi tạo dữ liệu mẫu trên máy local.
+2. Gửi request GET ở trên bằng Postman.
+3. Kiểm tra status và response body.
 
-### Expected result
+### Kết quả mong đợi
 
-The search value is handled as data, not executable SQL. This payload should not bypass the search condition or return every product.
+Giá trị tìm kiếm được xử lý như dữ liệu, không được thực thi như một phần của câu SQL. Payload không được bỏ qua điều kiện tìm kiếm để trả toàn bộ sản phẩm.
 
-### Actual result
+### Kết quả thực tế
 
-The server responds with `200 OK` and all five seeded products. I reproduced this locally. The implementation in `backend/server.js` constructs the query by interpolating `searchQuery` into a `LIKE` expression.
+API trả `200 OK` và cả năm sản phẩm seed. Tôi đã tái hiện trên SUT local. Mã nguồn tạo câu SQL bằng cách nối trực tiếp `searchQuery` vào biểu thức `LIKE` trong `backend/server.js`.
 
-### Suggested severity
+### Mức độ đề xuất
 
-High — unauthenticated input can change the meaning of a database query. The observed payload is read-only and was run against the local seeded instance.
+Cao — dữ liệu đầu vào không xác thực có thể làm thay đổi ý nghĩa truy vấn cơ sở dữ liệu. Tôi chỉ dùng payload đọc dữ liệu trên instance local có dữ liệu mẫu.
 
-### Evidence
+### Bằng chứng
 
-Attach `evidence/Pool-A-SQL-Injection.jpg`.
+![Bằng chứng SQL injection Pool A](https://raw.githubusercontent.com/ngthkhanhha/23120037-HW06-AI-API-Testing/main/evidence/Pool-A-SQL-Injection.jpg)
 
 ---
 
-## Pool B setup — login response exposes the stored password
+## Pool B — endpoint đăng nhập trả về mật khẩu
 
-**Suggested title:** `Related auth finding: POST /api/login returns the user's password`
+**Tiêu đề:** `Phát hiện liên quan khi chuẩn bị Pool B: POST /api/login trả về mật khẩu người dùng`
 
-### Scope note
+### Phạm vi
 
-I noticed this while obtaining a bearer token to test `GET /api/cart`. It is a finding in the supporting login endpoint, not a failure of the selected cart endpoint. I am recording it separately so the Pool B result is not misrepresented.
+Tôi phát hiện vấn đề này khi lấy bearer token để kiểm thử `GET /api/cart`. Đây là lỗi ở endpoint hỗ trợ đăng nhập `POST /api/login`, không phải lỗi đã xác nhận trong chính endpoint giỏ hàng.
 
-### Endpoint
+### Các bước tái hiện
 
-`POST /api/login`
+1. Gửi thông tin tài khoản user seed hợp lệ tới `POST /api/login` trên SUT local.
+2. Kiểm tra object `user` trong JSON response.
 
-### Steps to reproduce
+### Kết quả mong đợi
 
-1. Send valid seeded user credentials to `/api/login` in the local SUT.
-2. Inspect the returned JSON `user` object.
+Response có thể trả token và các trường user an toàn, nhưng không được trả trường `password` hoặc bí mật xác thực khác.
 
-### Expected result
+### Kết quả thực tế
 
-The response may return the token and safe user fields, but must omit the password field and any other authentication secrets.
+Response trả `user.password`; giá trị seed đọc được dạng rõ. Tôi đã chụp response và che token cùng mật khẩu trong ảnh bằng chứng.
 
-### Actual result
+### Mức độ đề xuất
 
-The response returns `user.password` alongside the token. In the local seed data this value is readable plaintext. The source also compares the submitted password directly with the database field. I captured the response and redacted both the token and password in the attached evidence.
+Cao — response đăng nhập tiết lộ mật khẩu tài khoản cho client và có thể bị lưu lại trong log hoặc bản export của công cụ kiểm thử.
 
-### Suggested severity
+### Bằng chứng
 
-High — a successful login response discloses the account password to the client and to any response logger or collection export that records the body.
-
-### Evidence
-
-Attach `evidence/Pool-B-Login-Password-Redacted.png`. The token and password values are covered in the image.
+![Response đăng nhập đã che token và mật khẩu](https://raw.githubusercontent.com/ngthkhanhha/23120037-HW06-AI-API-Testing/main/evidence/Pool-B-Login-Password-Redacted.png)
