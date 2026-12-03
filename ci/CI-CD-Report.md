@@ -2,31 +2,28 @@
 
 ## Mục tiêu và phạm vi
 
-Tôi tích hợp Newman vào GitHub Actions để tự chạy collection mẫu khi có push, pull request hoặc chạy thủ công. Pipeline hiện chạy 8 ca đại diện trong collection (4 request setup không được tính là test case); không chạy toàn bộ 120 ca đã thiết kế.
+Tôi tích hợp Newman vào GitHub Actions để chạy collection mẫu khi có push, pull request hoặc chạy thủ công. Pipeline chạy 8 ca đại diện trong collection; 4 request đăng nhập/tạo đơn chỉ chuẩn bị dữ liệu. Tôi không chạy toàn bộ 120 ca.
 
 ## Cấu hình
 
 - Workflow: [`.github/workflows/newman.yml`](../.github/workflows/newman.yml)
 - Runner: Ubuntu latest; Node.js 22; Newman 6.2.3.
-- Tài khoản seed được nạp từ bốn GitHub Actions Secrets: `ESHOP_USER_EMAIL`, `ESHOP_USER_PASSWORD`, `ESHOP_ADMIN_EMAIL`, `ESHOP_ADMIN_PASSWORD`. Workflow chỉ truyền chúng vào Newman lúc chạy; không lưu trong collection hay log.
-- Pipeline checkout repo bài tập và clone EShop SUT ở commit `85af3ba875c88283615e22cb108f13e2fccaf0e9` để kết quả có thể tái lập.
-- Cài dependencies bằng `npm ci`, khởi chạy API trên `127.0.0.1:3000`, chờ endpoint sản phẩm sẵn sàng, rồi chạy collection bằng Newman CLI.
-- Newman CLI không xuất JSON/HTML trong CI để tránh lưu response đăng nhập có token và password. HTML report đã khử dữ liệu nhạy cảm được lưu riêng tại `reports/newman-sample.html`.
-- Lỗi assertion làm job thất bại; không dùng `continue-on-error`.
+- Pipeline checkout repo bài tập, clone EShop SUT tại commit `85af3ba875c88283615e22cb108f13e2fccaf0e9`, cài dependencies, khởi chạy backend ở `127.0.0.1:3000`, chờ API sẵn sàng, rồi chạy collection.
+- Tài khoản demo được truyền qua bốn GitHub Actions Secrets: `ESHOP_USER_EMAIL`, `ESHOP_USER_PASSWORD`, `ESHOP_ADMIN_EMAIL`, `ESHOP_ADMIN_PASSWORD`. Workflow không lưu giá trị trong repo hay ghi ra Newman log.
+- Workflow dùng Newman CLI reporter; report JSON/HTML CI không được xuất để tránh lưu response đăng nhập có token. HTML report đã khử thông tin nhạy cảm của lần chạy cục bộ nằm tại [`../reports/newman-sample.html`](../reports/newman-sample.html).
+- Assertion thất bại làm job thất bại; không dùng `continue-on-error`.
 
-## Hai lần chạy được yêu cầu
+## Hai commit/run mẫu
 
-Tôi đã thêm bốn repository secrets nêu trên trong Settings → Secrets and variables → Actions. Tôi sẽ ghi URL, commit, kết quả và ảnh trang GitHub Actions sau khi các commit mẫu chạy xong:
+| Run | Commit/branch | Kết quả Newman | Liên kết và ảnh |
+|---|---|---|---|
+| Xanh — baseline tái hiện lỗi đã biết | `b8024ba` trên `ci-demo-pass` | 8/8 assertions đạt. C-22 kỳ vọng `200` để xác nhận có thể tái hiện lỗi phân quyền trên SUT hiện tại. Đây là baseline quan sát lỗi, không phải xác nhận hệ thống an toàn. | [GitHub Actions run #3](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/actions/runs/47063194600); [ảnh run xanh](../evidence/CI-Pass-Run.jpg) |
+| Đỏ — kiểm tra kỳ vọng bảo mật | `247ca40` trên `main` | 7/8 assertions đạt; chỉ C-22 thất bại. Test kỳ vọng `401/403`, nhưng API trả `200` cho user token. | [GitHub Actions run #2](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/actions/runs/47062892437); [ảnh run đỏ](../evidence/CI-Fail-Run.jpg) |
 
-| Mẫu | Mục đích | Commit / run |
-|---|---|---|
-| Xanh | Tám assertion đều đạt trên SUT đã pin; ca C-22 xác nhận hành vi hiện tại để ghi nhận lỗi bảo mật đã biết. Đây là baseline tái hiện, không phải khẳng định endpoint đã an toàn. | Sẽ ghi sau khi Actions hoàn tất |
-| Đỏ | Dùng cùng SUT và bộ request; assertion C-22 kỳ vọng `401/403`, nên đúng một ca thất bại khi SUT trả `200`. | Sẽ ghi sau khi Actions hoàn tất |
+Nhánh `main` giữ assertion nghiêm ngặt `401/403`. Nhánh demo xanh tách riêng để đáp ứng mẫu run xanh/đỏ của đề và đặt assertion phù hợp với hành vi lỗi đã quan sát; không gộp assertion nới lỏng đó vào `main`.
 
-Ảnh evidence sẽ được thêm sau khi mở từng run thực tế. Tôi không tạo ảnh giả hoặc ghi kết quả trước khi Actions hoàn tất.
+Run #1 (`2a2eb38`) kết thúc ở bước kiểm tra cấu hình vì bốn Secrets chưa được thêm; Newman chưa chạy. Tôi không tính run cấu hình này vào hai kết quả mẫu ở trên.
 
-## Lưu ý
+## Giới hạn
 
-Tài khoản dùng trong pipeline là tài khoản demo được seed trong SUT và chỉ được gọi tới backend chạy cục bộ trên runner. Không dùng token production hay lưu environment chứa token vào repo.
-
-
+CI kiểm thử collection mẫu gồm 8 ca đại diện; nó không chạy 120 ca thiết kế. GitHub Actions hiển thị một cảnh báo runtime của các action `checkout`/`setup-node`, nhưng cả hai run được báo cáo đều đã hoàn tất đúng kết quả nêu trên.

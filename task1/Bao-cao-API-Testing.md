@@ -59,9 +59,9 @@ Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Pool A và Pool B
 
 ## 6. Phần đã có và phần tôi còn phải hoàn thiện
 
-Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header mã sinh viên và ba ảnh Pool C.
+Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header MSSV, ba ảnh Pool C và hai ảnh CI/CD.
 
-Các deliverables còn cần hoàn thiện gồm: AI test-generator diagram tự vẽ và pseudocode, cấu hình và bằng chứng hai lần chạy CI/CD, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, git commit log riêng, bảng tự đánh giá và file ZIP đúng định dạng. Postman collection và Newman HTML report đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
+Các deliverables còn cần hoàn thiện gồm: AI test-generator diagram tự vẽ và pseudocode, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, git commit log riêng, bảng tự đánh giá và file ZIP đúng định dạng. Postman collection, Newman HTML report và hai run CI/CD đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
 
 ## 7. Tệp và bằng chứng
 
@@ -80,4 +80,4 @@ Trong phần chạy mẫu, tôi dùng workspace và collection để lưu reques
 
 ## CI/CD
 
-Workflow được cấu hình tại `.github/workflows/newman.yml`; mô tả pipeline và các lần chạy nằm ở [CI/CD report](../ci/CI-CD-Report.md).
+Workflow tại `.github/workflows/newman.yml` có một lần xanh 8/8 trên nhánh demo và một lần đỏ 7/8 trên `main` do C-22. Chi tiết, liên kết và ảnh thật nằm trong [CI/CD report](../ci/CI-CD-Report.md).
