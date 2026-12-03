@@ -25,7 +25,7 @@ Mỗi request Postman được thiết lập header `X-Student-Id: 23120037` b�
 
 | Nhóm | Ca chạy mẫu | Kết quả quan sát | Bằng chứng |
 |---|---|---|---|
-| A | Lấy danh sách sản phẩm; tìm `iPhone 15 Pro Max` | Cả hai request trả `200 OK`; truy vấn tìm tên trả sản phẩm phù hợp. | `../evidence/Postman-Student-Id.png` thể hiện request danh sách và header. Tôi chưa lưu ảnh riêng cho kết quả tìm kiếm. |
+| A | Lấy danh sách sản phẩm; tìm `iPhone 15 Pro Max` | Cả hai request trả `200 OK`; truy vấn tìm tên trả sản phẩm phù hợp. Tôi cũng tái hiện payload `' OR 1=1 --`, trả toàn bộ năm sản phẩm seed. | `../evidence/Postman-Student-Id.png`; `../evidence/Pool-A-SQL-Injection.jpg`. |
 | B | Đăng nhập user seed; lấy giỏ bằng user token | Đăng nhập trả `200 OK`; `GET /api/cart` trả `200 OK` với `[]`. Trong response đăng nhập có trường `user.password` chứa mật khẩu dạng rõ. | Chưa lưu ảnh riêng đã khử thông tin nhạy cảm; không dùng ảnh có JWT/mật khẩu để nộp công khai. |
 | C | Tạo đơn #1; admin chuyển `pending → confirmed → shipping → delivered` | Tạo đơn và ba lần cập nhật đều trả `200 OK`. | Request/response quan sát trong Postman; chưa lưu ảnh riêng cho luồng thành công. |
 | C | Thử `delivered → canceled` trên đơn #1 | Trả `400 Bad Request`, thông báo `Invalid state transition from delivered to canceled`; hành vi đúng kỳ vọng. | `../evidence/C-Delivered-to-Canceled.png`. |
@@ -51,17 +51,17 @@ Nhãn `INCOMPLETE` chủ yếu phản ánh tiêu chí chưa được đặc tả
 
 Tôi ghi nhận ba vấn đề cần báo cáo/xác minh:
 
-1. **Pool A — SQL injection:** tài liệu ghi nhận truy vấn mang chuỗi SQL injection trả cả danh sách sản phẩm. Đây là dấu hiệu cần lập issue với request/response tái hiện được và ảnh đã khử dữ liệu nhạy cảm. Tôi chưa có ảnh riêng trong `evidence` và chưa tạo GitHub Issue.
-2. **Pool B — lộ mật khẩu:** response đăng nhập hiển thị `user.password` dạng rõ. Đây là vấn đề bảo mật nghiêm trọng; ảnh có token và mật khẩu không được đưa công khai. Tôi cần tạo ảnh đã che giá trị nhạy cảm trước khi đính kèm issue. Chưa có ảnh sạch hoặc GitHub Issue.
+1. **Pool A — SQL injection:** payload `' OR 1=1 --` trả `200 OK` và cả năm sản phẩm seed. Tôi đã lưu ảnh tái hiện tại `evidence/Pool-A-SQL-Injection.jpg` và soạn nội dung issue. Chưa gửi issue lên GitHub.
+2. **Pool B — lộ mật khẩu trong endpoint hỗ trợ:** khi lấy token cho `GET /api/cart`, response của `POST /api/login` trả trường `user.password`. Phát hiện này thuộc endpoint đăng nhập, không phải lỗi đã xác nhận của cart. Tôi đã lưu ảnh với token và mật khẩu được che tại `evidence/Pool-B-Login-Password-Redacted.png` và soạn issue riêng. Chưa gửi issue lên GitHub.
 3. **Pool C — thiếu kiểm tra vai trò:** request dùng `{{userToken}}` tới endpoint admin nhận `200 OK`. Hai ảnh đã lưu cùng chứng minh cấu hình token và kết quả request; JWT không bị lộ. Tôi đã tạo GitHub Issue trong [repo bài tập](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues).
 
-Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Pool A và Pool B chưa có Issue vì cần hoàn thiện bằng chứng đã khử thông tin nhạy cảm và xác minh trước khi báo cáo.
+Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Nội dung nháp cho Pool A và phát hiện hỗ trợ Pool B nằm ở `ci/Draft-Bug-Issues-A-B.md`; tôi cần xem lại trước khi đăng công khai.
 
 ## 6. Phần đã có và phần tôi còn phải hoàn thiện
 
 Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header MSSV, ba ảnh Pool C và hai ảnh CI/CD.
 
-Các deliverables còn cần hoàn thiện gồm: sơ đồ AI Test Generator do tôi tự vẽ, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, bảng tự đánh giá và file ZIP đúng định dạng. Pseudocode thiết kế đã có bản nháp để tôi rà soát. Postman collection, Newman HTML report, CI report và hai run CI/CD đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
+Các deliverables còn cần hoàn thiện gồm: sơ đồ AI Test Generator do tôi tự vẽ, xem xét/đăng các issue nháp và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, bảng tự đánh giá và file ZIP đúng định dạng. Pseudocode thiết kế đã có bản nháp để tôi rà soát. Postman collection, Newman HTML report, CI report và hai run CI/CD đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
 
 ## 7. Tệp và bằng chứng
 

@@ -39,6 +39,9 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 - [CI/CD report](ci/CI-CD-Report.md)
 - [Ảnh run xanh](evidence/CI-Pass-Run.jpg)
 - [Ảnh run đỏ](evidence/CI-Fail-Run.jpg)
+- [Pool A — SQL injection tái hiện](evidence/Pool-A-SQL-Injection.jpg)
+- [Pool B — ảnh login đã che token và mật khẩu](evidence/Pool-B-Login-Password-Redacted.png)
+- [Nháp GitHub Issues cho A và phát hiện liên quan B](ci/Draft-Bug-Issues-A-B.md)
 - [Evidence](evidence/)
 - [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
 

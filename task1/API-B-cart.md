@@ -102,7 +102,7 @@ Ngày 2026-12-03, collection chạy trên `http://localhost:3000`; request có h
 | `POST /api/login` với tài khoản seed user | HTTP 200; đăng nhập thành công, có token và object `user` trong phản hồi. |
 | `GET /api/cart` với Bearer token user | HTTP 200; phản hồi `[]` cho giỏ rỗng. |
 
-**Bug bảo mật tiềm năng phát hiện trong bước setup:** Phản hồi đăng nhập chứa trường `user.password` với giá trị mật khẩu dạng rõ. Điều này vi phạm SEC-01 (mật khẩu không được lưu dạng plaintext) và làm lộ thông tin xác thực trong response. Mã nguồn cũng lưu mật khẩu thô trong cơ sở dữ liệu; cần tạo báo cáo bug riêng sau khi lưu bằng chứng an toàn. Tôi chưa lưu ảnh riêng cho phản hồi đăng nhập vì ảnh có chứa token và mật khẩu. Tôi cần chụp lại bằng chứng đã che các giá trị nhạy cảm trước khi đính kèm vào issue công khai.
+**Phát hiện liên quan trong bước setup (không phải lỗi của `GET /api/cart`):** Phản hồi `POST /api/login` chứa trường `user.password`; seed hiện tại trả giá trị đọc được. Tôi lưu ảnh phản hồi với token và mật khẩu đã che tại `evidence/Pool-B-Login-Password-Redacted.png`. Tôi đã soạn nội dung issue riêng, chưa gửi issue lên GitHub. Đây là endpoint hỗ trợ lấy token, nằm ngoài API Pool B đã chọn; tôi ghi rõ phạm vi này để không quy lỗi nhầm cho `/api/cart`.
 
 Đây là các request chạy mẫu bằng Postman, không phải kết quả thực thi toàn bộ 35 ca và 5 ca mở rộng; tôi chưa chạy Newman.
 
