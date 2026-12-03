@@ -1,6 +1,6 @@
 ﻿# Thiết kế AI Test Generator — thiết kế và pseudocode
 
-> Pseudocode có AI hỗ trợ và cần tôi rà soát lần cuối. Sơ đồ kiến trúc là do tôi tự vẽ và được lưu tại [AI-Test-Generator-Design.png](AI-Test-Generator-Design.png). Đây là thiết kế dự kiến; tôi chưa tuyên bố đã cài đặt thành Agent Skill hay đã tạo video demo.
+> Pseudocode có AI hỗ trợ và cần tôi rà soát lần cuối. Sơ đồ kiến trúc là do tôi tự vẽ và được lưu tại [AI-Test-Generator-Design.png](AI-Test-Generator-Design.png). Quy trình đã được đóng gói thành [project-level Agent Skill](../.agents/skills/api-test-generator/SKILL.md); tôi chưa tạo video demo hoặc chương trình độc lập.
 
 ## Mục tiêu
 

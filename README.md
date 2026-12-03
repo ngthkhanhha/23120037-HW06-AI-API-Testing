@@ -32,6 +32,8 @@ Newman chạy 12 request tổng cộng; 4 request đăng nhập/tạo dữ liệ
 - [AI Audit Report](task1/AI-Audit-Report.md)
 - [AI Critique](task1/AI-Critique.md)
 - [AI Test Generator design/pseudocode](task1/AI-Test-Generator-Design.md)
+- [Reusable project Agent Skill](.agents/skills/api-test-generator/SKILL.md)
+- [Agent Skill case/coverage schema](.agents/skills/api-test-generator/references/test-case-schema.md)
 - [AI Test Generator diagram (self-drawn)](task1/AI-Test-Generator-Design.png)
 - [Pool A test cases](task1/API-A-products-search.md)
 - [Pool B test cases](task1/API-B-cart.md)
