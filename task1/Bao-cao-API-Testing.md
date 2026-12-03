@@ -1,0 +1,77 @@
+﻿# Báo cáo kiểm thử API EShop — HW06
+
+**MSSV:** 23120037  
+**SUT:** EShop API chạy cục bộ tại `http://localhost:3000`  
+**Công cụ đã dùng:** ChatGPT (Codex), Postman Desktop  
+**Phạm vi thực thi:** Chạy một số ca mẫu; không chạy toàn bộ 120 ca.
+
+## 1. API tôi chọn
+
+| Nhóm | API | Mục đích |
+|---|---|---|
+| A | `GET /api/products?search={keyword}` | Tìm kiếm sản phẩm theo tên (FR-05). |
+| B | `GET /api/cart` | Lấy giỏ hàng theo danh tính trong user token (FR-07). |
+| C | `PUT /api/admin/orders/:id/status` | Cập nhật trạng thái đơn hàng và kiểm tra quyền (FR-10, FR-12, FR-18). |
+
+Tôi đã chuẩn bị 35 ca ban đầu cho mỗi API và tự bổ sung 5 ca mở rộng cho mỗi API, tổng cộng 120 ca được thiết kế. Tôi tự audit bộ 35 ca, sau đó nhờ AI hỗ trợ rà câu chữ và đề xuất chỉnh sửa. Tôi đã xem lại và đồng ý với kết luận được ghi trong từng file. Việc chuẩn bị 120 ca không có nghĩa là tôi đã chạy hết 120 ca.
+
+## 2. Cách tôi thực hiện
+
+Tôi đọc `api_specification.md` và các yêu cầu liên quan trong README của SUT, tách những gì đặc tả nói rõ khỏi những điểm còn thiếu. Tôi dùng AI theo từng bước để trích xuất hợp đồng API, phân vùng đầu vào, lập test case, tự rà soát từng ca và thêm các ca AI bỏ sót. Các chi tiết chưa được đặc tả được giữ nhãn `INCOMPLETE` thay vì tự đặt ra oracle.
+
+Mỗi request Postman được thiết lập header `X-Student-Id: 23120037` bằng script ở collection. Ảnh `../evidence/Postman-Student-Id.png` ghi lại header và request thành công. Tôi chỉ chạy một tập request đại diện để xác nhận server, dữ liệu seed, xác thực và một số luồng quan trọng.
+
+## 3. Kết quả chạy mẫu
+
+| Nhóm | Ca chạy mẫu | Kết quả quan sát | Bằng chứng |
+|---|---|---|---|
+| A | Lấy danh sách sản phẩm; tìm `iPhone 15 Pro Max` | Cả hai request trả `200 OK`; truy vấn tìm tên trả sản phẩm phù hợp. | `../evidence/Postman-Student-Id.png` thể hiện request danh sách và header. Tôi chưa lưu ảnh riêng cho kết quả tìm kiếm. |
+| B | Đăng nhập user seed; lấy giỏ bằng user token | Đăng nhập trả `200 OK`; `GET /api/cart` trả `200 OK` với `[]`. Trong response đăng nhập có trường `user.password` chứa mật khẩu dạng rõ. | Chưa lưu ảnh riêng đã khử thông tin nhạy cảm; không dùng ảnh có JWT/mật khẩu để nộp công khai. |
+| C | Tạo đơn #1; admin chuyển `pending → confirmed → shipping → delivered` | Tạo đơn và ba lần cập nhật đều trả `200 OK`. | Request/response quan sát trong Postman; chưa lưu ảnh riêng cho luồng thành công. |
+| C | Thử `delivered → canceled` trên đơn #1 | Trả `400 Bad Request`, thông báo `Invalid state transition from delivered to canceled`; hành vi đúng kỳ vọng. | `../evidence/C-Delivered-to-Canceled.png`. |
+| C | Tạo đơn #2; gọi endpoint cập nhật trạng thái với user token, chuyển `pending → confirmed` | Trả `200 OK`, `Order status updated`. Đây là dấu hiệu user thường có thể gọi endpoint quản trị. | Hai ảnh kết hợp: `../evidence/C-User-Updates-Order.png` cho URL, body và phản hồi; `../evidence/C-User-Updates-Order-Authorization.png` cho thấy cấu hình Bearer Token là `{{userToken}}`, không lộ JWT. |
+
+Tôi xác nhận được header mã sinh viên trong ảnh evidence riêng. Kết quả các ca trên là chạy mẫu bằng Postman, không phải kết quả Newman. Tôi chưa tạo Newman HTML report và chưa chạy hết các ca đã thiết kế.
+
+## 4. Kết quả audit test case
+
+| API | Số ca ban đầu | VALID | INCOMPLETE | INVALID | Ca mở rộng do tôi thêm sau khi AI bỏ sót |
+|---|---:|---:|---:|---:|---:|
+| Pool A — tìm kiếm sản phẩm | 35 | 10 | 25 | 0 | 5 |
+| Pool B — xem giỏ hàng | 35 | 16 | 19 | 0 | 5 |
+| Pool C — cập nhật trạng thái đơn | 35 | 32 | 3 | 0 | 5 |
+
+Nhãn `INCOMPLETE` chủ yếu phản ánh tiêu chí chưa được đặc tả như schema phản hồi chính xác, xử lý giá trị biên, hoặc ngữ nghĩa chuyển trạng thái còn mơ hồ. Tôi ghi lý do ở từng case trong các tài liệu liên kết dưới đây.
+
+- [Pool A — Tìm kiếm sản phẩm](API-A-products-search.md)
+- [Pool B — Giỏ hàng](API-B-cart.md)
+- [Pool C — Trạng thái đơn hàng](API-C-admin-order-status.md)
+
+## 5. Bug và giới hạn bằng chứng
+
+Tôi ghi nhận ba vấn đề cần báo cáo/xác minh:
+
+1. **Pool A — SQL injection:** tài liệu ghi nhận truy vấn mang chuỗi SQL injection trả cả danh sách sản phẩm. Đây là dấu hiệu cần lập issue với request/response tái hiện được và ảnh đã khử dữ liệu nhạy cảm. Tôi chưa có ảnh riêng trong `evidence` và chưa tạo GitHub Issue.
+2. **Pool B — lộ mật khẩu:** response đăng nhập hiển thị `user.password` dạng rõ. Đây là vấn đề bảo mật nghiêm trọng; ảnh có token và mật khẩu không được đưa công khai. Tôi cần tạo ảnh đã che giá trị nhạy cảm trước khi đính kèm issue. Chưa có ảnh sạch hoặc GitHub Issue.
+3. **Pool C — thiếu kiểm tra vai trò:** request dùng `{{userToken}}` tới endpoint admin nhận `200 OK`. Hai ảnh đã lưu cùng chứng minh cấu hình token và kết quả request; JWT không bị lộ. Tôi đã tạo GitHub Issue trong [repo bài tập](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues).
+
+Trong ba phát hiện trên, tôi đã tạo Issue cho Pool C. Pool A và Pool B chưa có Issue vì cần hoàn thiện bằng chứng đã khử thông tin nhạy cảm và xác minh trước khi báo cáo.
+
+## 6. Phần đã có và phần tôi còn phải hoàn thiện
+
+Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca và kết quả chạy mẫu, ảnh header mã sinh viên và ba ảnh Pool C.
+
+Chưa có trong workspace: Postman collection export, Newman report HTML, AI test-generator diagram tự vẽ và pseudocode, cấu hình và bằng chứng hai lần chạy CI/CD, các Issue còn lại và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, git commit log riêng, README nộp bài với bảng tự đánh giá, và file ZIP đúng định dạng. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
+
+## 7. Tệp và bằng chứng
+
+- [Workbook Excel — test cases và test summary](../outputs/HW06_23120037/HW06-API-Test-Cases-23120037.xlsx)
+- [GitHub Issues](https://github.com/ngthkhanhha/23120037-HW06-AI-API-Testing/issues)
+- [Thư mục evidence](../evidence/)
+- [AI Audit Report](AI-Audit-Report.md)
+- [AI Critique](AI-Critique.md)
+
+
+
+
+

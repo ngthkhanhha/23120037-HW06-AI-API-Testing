@@ -1,0 +1,6 @@
+﻿# AI Critique — HW06 API Testing
+
+Trong bài này, AI giúp tôi chuyển đặc tả thành các phân vùng và test case nhanh, nhưng kết quả ban đầu vẫn có khoảng trống. Pool A có nhiều truy vấn đơn lẻ nhưng thiếu cặp đối chứng SQL injection, các dạng encoding và xác minh chuỗi được hiển thị an toàn trên giao diện. Pool B cần kiểm tra rõ dữ liệu danh tính lấy từ token hay request, đồng thời thử xen kẽ dữ liệu của hai người dùng. Pool C ban đầu chưa phủ đủ self-transition, trạng thái kết thúc và nguy cơ user thường gọi endpoint admin. Một số ca cũng có kết quả mong đợi cụ thể hơn điều đặc tả cam kết; tôi đã giữ chúng ở nhãn `INCOMPLETE` thay vì tự đặt oracle.
+
+AI bỏ sót các điểm này vì yêu cầu và hợp đồng nằm rải rác giữa nhiều phần, còn prompt ban đầu tập trung vào từng endpoint. Prompt tốt vẫn không thay thế việc đối chiếu FR, SEC, ma trận trạng thái và hành vi thật. Tôi học được cách yêu cầu AI phân biệt yêu cầu, giả định và điều chưa đặc tả, rồi tự kiểm tra từng ca và chọn dữ liệu thử an toàn. Tôi không nên báo bug chỉ từ suy đoán trong mã nguồn: cần tái hiện, lưu bằng chứng đã che dữ liệu nhạy cảm và nêu giới hạn của ảnh. AI hữu ích để phân tích và biên tập, nhưng tôi chịu trách nhiệm về oracle, kết luận và tính trung thực của báo cáo.
+
