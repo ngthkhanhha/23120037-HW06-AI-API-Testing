@@ -13,7 +13,9 @@ Tôi dùng repo này để lưu tài liệu và artifacts cho bài HW06. Test ca
 | Chỉ số | Kết quả |
 |---|---:|
 | API được chọn | 3 |
-| Test case được thiết kế | 120 (40 mỗi API: 35 ban đầu và 5 mở rộng) |
+| Test case AI sinh ban đầu | 105 (35 mỗi API) |
+| Test case tôi bổ sung sau rà soát | 15 (5 mỗi API) |
+| Tổng test case đã thiết kế | 120 |
 | Case đã chạy mẫu | 8 |
 | Đạt | 7 |
 | Không đạt | 1 — lỗi phân quyền Pool C được tái hiện |

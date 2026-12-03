@@ -59,9 +59,9 @@ Tôi đã tạo Issue #2 cho Pool A, Issue #3 cho phát hiện hỗ trợ Pool B
 
 ## 6. Phần đã có và phần tôi còn phải hoàn thiện
 
-Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header MSSV, ba ảnh Pool C và hai ảnh CI/CD.
+Tôi đã có: ba tài liệu test case Markdown, workbook Excel gồm 120 ca, Postman collection cho 8 ca đại diện, Newman HTML report, ảnh header MSSV, bằng chứng Pool A/B/C và hai ảnh CI/CD. Tôi đã tạo GitHub Issues #1–#3 cho các phát hiện đã ghi trong báo cáo.
 
-Các deliverables còn cần hoàn thiện gồm: sơ đồ AI Test Generator do tôi tự vẽ, xem xét/đăng các issue nháp và ảnh tương ứng, AI Audit Report PDF, báo cáo chính PDF, bảng tự đánh giá và file ZIP đúng định dạng. Pseudocode thiết kế đã có bản nháp để tôi rà soát. Postman collection, Newman HTML report, CI report và hai run CI/CD đã được tạo. Tôi sẽ chỉ ghi các mục này là hoàn thành sau khi thật sự tạo chúng.
+Các deliverables còn cần hoàn thiện trước khi nộp gồm: tự vẽ sơ đồ AI Test Generator theo thiết kế của tôi và rà soát pseudocode; cập nhật điểm tự đánh giá của chính tôi trong README; tập hợp main report, AI Audit Report, AI Critique và các artifact bắt buộc vào ZIP theo đúng tên. Tôi đã xuất ba tài liệu sang PDF theo tiến độ đã báo; cần bảo đảm các bản PDF nằm trong gói nộp cùng bản Markdown tương ứng. Tôi không chạy toàn bộ 120 ca theo phạm vi đã thống nhất; README ghi rõ 8 ca chạy mẫu và 112 ca chưa chạy.
 
 ## 7. Tệp và bằng chứng
 
