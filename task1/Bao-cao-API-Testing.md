@@ -73,3 +73,11 @@ Các deliverables còn cần hoàn thiện gồm: AI test-generator diagram tự
 - [AI Audit Report](AI-Audit-Report.md)
 - [AI Critique](AI-Critique.md)
 
+
+## Tính năng Postman/Newman tôi đã sử dụng
+
+Trong phần chạy mẫu, tôi dùng workspace và collection để lưu request, environment/collection variables cho base URL, MSSV và token, pre-request script để gắn `X-Student-Id`, post-response scripts để kiểm tra status/body và chuyền token/order ID giữa các request, cùng raw JSON và Bearer token. Tôi chạy collection bằng Newman và xuất HTML report. Tôi chưa dùng data-driven Collection Runner, monitor hoặc mock server; các ca được thiết kế còn lại được giữ trong workbook, không tuyên bố đã chạy.
+
+## CI/CD
+
+Workflow được cấu hình tại `.github/workflows/newman.yml`; mô tả pipeline và các lần chạy nằm ở [CI/CD report](../ci/CI-CD-Report.md).
